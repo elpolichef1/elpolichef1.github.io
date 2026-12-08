@@ -283,7 +283,7 @@
 <body>
     <header>
         <div class="container">
-            <div class="logo" onclick="window.location.href='../index.html'">
+            <div class="logo" onclick="window.location.href='index.html'">
                 <i class="fas fa-check-circle"></i>
                 <h1>Aprobado<span>Ya</span></h1>
             </div>
@@ -291,12 +291,12 @@
                 <div class="nav-wrapper" id="navWrapper">
                     <nav>
                         <ul>
-                            <li><a href="../index.html">Inicio</a></li>
-                            <li><a href="../temas/index.html">Temas</a></li>
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="temas/index.html">Temas</a></li>
                             <li><a href="index.html" class="active">Test</a></li>
-                            <li><a href="../simulacro/index.html">Simulacro</a></li>
-                            <li><a href="../ranking/index.html">Ranking</a></li>
-                            <li><a href="../mini-retos/index.html">🏎️ Mini Retos</a></li>
+                            <li><a href="simulacro/index.html">Simulacro</a></li>
+                            <li><a href="ranking/index.html">Ranking</a></li>
+                            <li><a href="mini-retos/index.html">🏎️ Mini Retos</a></li>
                         </ul>
                     </nav>
                 </div>
@@ -340,9 +340,9 @@
     </footer>
 
     <script type="module">
-        import { auth, onAuthStateChanged } from '../js/firebase-init.js';
-        import { renderUserZone } from '../js/global-auth.js';
-        import { guardarResultadoTest } from '../js/progreso-tests.js';
+        import { auth, onAuthStateChanged } from './js/firebase-init.js';
+        import { renderUserZone } from './js/global-auth.js';
+        import { guardarResultadoTest } from './js/progreso-tests.js';
         
         // ==================== PREGUNTAS SIN IMÁGENES ====================
         const preguntas = [

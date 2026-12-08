@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>AprobadoYa | Tu escuela de conducción online</title>
+    <title>AprobadoYa | Aprueba el teórico de la DGT al primer intento</title>
     <meta name="description" content="Aprende las normas de tráfico, practica con tests oficiales y consigue tu carnet al primer intento.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
@@ -224,6 +224,7 @@
             to { transform: rotate(360deg); }
         }
     </style>
+<link rel="stylesheet" href="css/mejoras.css">
 </head>
 <body>
     <header>
@@ -289,10 +290,24 @@
         </div>
     </div>
 
-    <section class="hero">
+    <section class="hx">
         <div class="container">
-            <h1>Aprueba el carnet de conducir <span style="color: #fbbf24;">al primer intento</span></h1>
-            <p>La plataforma más completa para preparar el examen teórico de la DGT. Temas actualizados, tests oficiales y simulacros de examen.</p>
+            <div>
+                <h1>Aprueba el teórico de la DGT <em>al primer intento</em></h1>
+                <p class="lead">20 temas oficiales, tests con preguntas reales, simulacros con cronómetro y minijuegos para que estudiar no sea un rollo.</p>
+                <div class="hx-cta">
+                    <a class="p" href="javascript:void(0)" onclick="verificarAcceso('test/index.html')"><i class="fas fa-play"></i> Empezar un test</a>
+                    <a class="s" href="registro.html"><i class="fas fa-user-plus"></i> Crear cuenta gratis</a>
+                </div>
+                <div class="hx-chips"><span>🚦 Preguntas reales</span><span>⏱️ Simulacros</span><span>🏆 Ranking</span><span>🎮 Mini retos</span></div>
+            </div>
+            <div class="qz" id="qz" data-base="">
+                <div class="qz-top"><span>Pruébalo ahora: ¿qué señal es?</span><b>Aciertos <span id="qzScore">0/0</span></b></div>
+                <div class="qz-sign"><img id="qzImg" alt="Señal de tráfico"></div>
+                <div class="qz-opts" id="qzOpts"></div>
+                <div class="qz-fb" id="qzFb" aria-live="polite"></div>
+                <button class="qz-next" id="qzNext">Siguiente señal</button>
+            </div>
         </div>
     </section>
 
@@ -324,6 +339,26 @@
                     <h3>Colaboracion Autoescuelas</h3>
                     <p>colaboracion con autoescuelas</p>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="plan">
+        <div class="container">
+            <div class="plan-box">
+                <div>
+                    <h2>Planifica tu examen</h2>
+                    <p id="planMsg">Elige tu fecha y te digo cuánto te toca estudiar cada día.</p>
+                    <label for="planDate" style="display:block;margin-top:14px;font-weight:600">Fecha de tu examen</label>
+                    <input type="date" id="planDate">
+                </div>
+                <div class="plan-out">
+                    <div class="plan-days" id="planDays">—</div>
+                    <p>días para el examen</p>
+                    <div class="plan-bar"><i id="planFill"></i></div>
+                    <div class="streak">🔥 <span id="streak">0 días de racha</span></div><br>
+                    <button class="btn-test" id="planCheck" style="border:0;cursor:pointer;margin-top:12px">He estudiado hoy</button>
+                </div>
             </div>
         </div>
     </section>
@@ -441,5 +476,6 @@
         if (navWrapper) navWrapper.classList.toggle('active');
     });
 </script>
+<script src="js/extras.js" defer></script>
 </body>
 </html>

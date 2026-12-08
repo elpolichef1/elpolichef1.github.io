@@ -18,6 +18,7 @@
         .navegacion-temas { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 30px; border-top: 1px solid #e2e8f0; }
         .btn-volver, .btn-siguiente { background: #f1f5f9; padding: 12px 25px; border-radius: 50px; text-decoration: none; color: #1e293b; display: inline-flex; align-items: center; gap: 8px; }
     </style>
+<link rel="stylesheet" href="../css/mejoras.css">
 </head>
 <body>
     <header><div class="container"><div class="logo"><i class="fas fa-check-circle"></i><h1>Aprobado<span>Ya</span></h1></div><div class="nav-container"><div class="nav-wrapper"><nav id="navMenu"><ul><li><a href="../index.html">Inicio</a></li><li><a href="index.html" class="active">Temas</a></li><li><a href="../test/index.html">Test</a></li><li><a href="../simulacro/index.html">Simulacro</a></li><li><a href="../videos/index.html">Videos</a></li><li><a href="../ranking/index.html">Ranking</a></li><li><a href="../mini-retos/index.html">🏎️ Mini Retos</a></li></ul></nav></div></div><div class="user-zone" id="userZone"></div><button class="menu-mobile" id="menuMobileBtn"><i class="fas fa-bars"></i></button></div></header>
@@ -48,5 +49,6 @@
 
     <footer><div class="container"><div class="footer-grid"><div class="footer-col"><h4>AprobadoYa</h4><p>Tu plataforma para aprobar el carnet de conducir.</p></div></div><div class="footer-bottom"><p>© 2025 AprobadoYa | Todos los derechos reservados</p></div></div></footer>
     <script src="../js/auth.js"></script><script src="../js/main.js"></script><script>function renderUserZone(){const u=getCurrentUser();const z=document.getElementById('userZone');if(u)z.innerHTML=`<div style="display:flex; align-items:center; gap:15px;"><span style="color:white;"><i class="fas fa-user-circle"></i> ${u.nombre}</span><a href="../perfil/index.html" class="btn-login" style="background:#fbbf24; color:#1a472a;">Mi perfil</a><button onclick="logoutUser()" class="btn-login" style="background:transparent; border:1px solid #fbbf24; color:#fbbf24;">Cerrar sesión</button></div>`;else z.innerHTML=`<a href="../login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>`;}renderUserZone();</script>
+<script src="../js/extras.js" defer></script>
 </body>
 </html>

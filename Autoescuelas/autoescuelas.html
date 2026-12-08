@@ -7,7 +7,7 @@
     <meta name="description" content="Solución integral para autoescuelas. Plataforma de tests online, seguimiento de alumnos, estadísticas y más. Únete a AprobadoYa.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -345,11 +345,12 @@
             .precios-grid { grid-template-columns: 1fr; }
         }
     </style>
+<link rel="stylesheet" href="../css/mejoras.css">
 </head>
 <body>
     <header>
         <div class="container">
-            <div class="logo" onclick="window.location.href='index.html'">
+            <div class="logo" onclick="window.location.href='../index.html'">
                 <i class="fas fa-check-circle"></i>
                 <h1>Aprobado<span>Ya</span></h1>
             </div>
@@ -496,7 +497,7 @@
                             <li><i class="fas fa-times" style="color:#ef4444;"></i> Modo multijugador</li>
                             <li><i class="fas fa-times" style="color:#ef4444;"></i> Ranking personalizado</li>
                         </ul>
-                        <button class="btn-contratar" onclick="window.location.href='contacto.html'">Comenzar gratis</button>
+                        <button class="btn-contratar" onclick="window.location.href='../contacto.html'">Comenzar gratis</button>
                     </div>
 
                     <div class="precio-card destacado">
@@ -512,7 +513,7 @@
                             <li><i class="fas fa-check"></i> Soporte prioritario 24/7</li>
                             <li><i class="fas fa-check"></i> Informes de progreso</li>
                         </ul>
-                        <button class="btn-contratar" onclick="window.location.href='contacto.html'">Contratar ahora</button>
+                        <button class="btn-contratar" onclick="window.location.href='../contacto.html'">Contratar ahora</button>
                     </div>
 
                     <div class="precio-card">
@@ -526,7 +527,7 @@
                             <li><i class="fas fa-check"></i> Formación incluida</li>
                             <li><i class="fas fa-check"></i> Soporte dedicado</li>
                         </ul>
-                        <button class="btn-contratar" onclick="window.location.href='contacto.html'">Solicitar info</button>
+                        <button class="btn-contratar" onclick="window.location.href='../contacto.html'">Solicitar info</button>
                     </div>
                 </div>
             </div>
@@ -553,14 +554,14 @@
     </footer>
 
     <script type="module">
-        import { auth, onAuthStateChanged } from './js/firebase-init.js';
-        import { renderUserZone } from './js/global-auth.js';
+        import { auth, onAuthStateChanged } from '../js/firebase-init.js';
+        import { renderUserZone } from '../js/global-auth.js';
         
         onAuthStateChanged(auth, (user) => {
             renderUserZone();
             if (!user) {
                 const userZone = document.getElementById('userZone');
-                if (userZone) userZone.innerHTML = `<a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>`;
+                if (userZone) userZone.innerHTML = `<a href="../login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>`;
             }
         });
         
@@ -569,5 +570,6 @@
             if (wrapper) wrapper.classList.toggle('active');
         });
     </script>
+<script src="../js/extras.js" defer></script>
 </body>
 </html> 
