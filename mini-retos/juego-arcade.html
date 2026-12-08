@@ -26,6 +26,7 @@
         @media (max-width: 768px) { .opciones { grid-template-columns: 1fr; } }
     </style>
 <link rel="stylesheet" href="../css/mejoras.css">
+<script>document.documentElement.classList.add('premium-checking')</script><style>html.premium-checking body{visibility:hidden!important}</style>
 </head>
 <body>
     <header>
@@ -156,5 +157,6 @@
     document.getElementById('menuMobileBtn')?.addEventListener('click', () => { document.querySelector('.nav-wrapper')?.classList.toggle('active'); });
 </script>
 <script src="../js/extras.js" defer></script>
+<script type="module" src="../js/premium-guard.js"></script>
 </body>
 </html>
