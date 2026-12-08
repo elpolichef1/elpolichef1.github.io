@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking | AprobadoYa - Competencia real</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f5f3;
+            color: #0f2b2d;
+            line-height: 1.5;
+        }
+        header {
+            background: #0a2f2a;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 28px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .logo i { font-size: 2rem; color: #f5b042; }
+        .logo h1 { font-size: 1.7rem; font-weight: 800; color: white; }
+        .logo span { color: #f5b042; }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #eef2f5;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        nav ul li a:hover, nav ul li a.active { color: #f5b042; }
+        .user-zone { display: flex; align-items: center; }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255,255,255,0.12);
+            padding: 6px 20px;
+            border-radius: 60px;
+        }
+        .user-avatar { font-size: 1.6rem; }
+        .user-name { color: white; font-weight: 500; }
+        .btn-profile, .btn-logout {
+            background: #f5b042;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: #0a2f2a;
+        }
+        .btn-logout { background: #e2e8f0; color: #1e293b; }
+        .btn-login {
+            background: #f5b042;
+            padding: 8px 24px;
+            border-radius: 40px;
+            color: #0a2f2a;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .menu-mobile {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+        }
+        .page-header {
+            background: linear-gradient(125deg, #0f3b2c 0%, #1b5a44 100%);
+            padding: 50px 0;
+            text-align: center;
+            border-bottom-left-radius: 48px;
+            border-bottom-right-radius: 48px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: "🏆";
+            position: absolute;
+            font-size: 180px;
+            opacity: 0.06;
+            bottom: -40px;
+            right: -20px;
+            transform: rotate(-15deg);
+        }
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+        }
+        .page-header h1 i { color: #f5b042; margin-right: 12px; }
+        .page-header p { color: #e0f0e8; margin-top: 8px; }
+        .ranking-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+        .ranking-stat-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(245,176,66,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .ranking-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #f5b042, #f7c56e);
+        }
+        .ranking-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+        .ranking-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #f5b042;
+        }
+        .ranking-stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        .ranking-stat-icon {
+            font-size: 2rem;
+            opacity: 0.1;
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+        }
+        .ranking-table {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+        }
+        .ranking-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 120px;
+            background: linear-gradient(135deg, #0f3b2c, #1a5a44);
+            color: white;
+            padding: 20px 24px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .ranking-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 120px;
+            padding: 16px 24px;
+            border-bottom: 1px solid #f0e5d4;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .ranking-row:hover {
+            background: #fefaf2;
+            transform: translateX(5px);
+        }
+        .ranking-row.current-user {
+            background: linear-gradient(90deg, #fef3c7 0%, #ffffff 70%);
+            border-left: 4px solid #f5b042;
+        }
+        .posicion {
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .posicion.oro { color: #fbbf24; }
+        .posicion.plata { color: #94a3b8; }
+        .posicion.bronce { color: #cd7f32; }
+        .usuario-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .avatar-ranking {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #f9d976, #f5b042);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        .usuario-nombre {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .badge-top {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #1a472a;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        .badge-you {
+            display: inline-block;
+            background: #f5b042;
+            color: #0a2f2a;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .puntuacion {
+            font-weight: 800;
+            color: #f5b042;
+            font-size: 1.1rem;
+        }
+        .empty-ranking {
+            text-align: center;
+            padding: 70px;
+            color: #94a3b8;
+        }
+        .medalla-icono { font-size: 1.5rem; }
+        .loading {
+            text-align: center;
+            padding: 60px;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #f5b042;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        footer {
+            background: #0f2a22;
+            color: #cbdcd6;
+            margin-top: 40px;
+            padding: 50px 0 30px;
+            border-radius: 40px 40px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-col h4 { color: #f5b042; margin-bottom: 15px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 8px; }
+        .footer-col ul li a {
+            color: #cbdcd6;
+            text-decoration: none;
+        }
+        .footer-col ul li a:hover { color: #f5b042; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ranking-row {
+            animation: fadeInUp 0.3s ease forwards;
+            opacity: 0;
+        }
+        @media (max-width: 992px) {
+            .ranking-stats { grid-template-columns: repeat(2, 1fr); }
+            .ranking-header, .ranking-row {
+                grid-template-columns: 60px 1fr 100px 100px 100px;
+                font-size: 0.8rem;
+                padding: 14px 16px;
+            }
+        }
+        @media (max-width: 768px) {
+            .ranking-header, .ranking-row {
+                grid-template-columns: 50px 1fr 80px 80px 80px;
+                font-size: 0.7rem;
+            }
+            .avatar-ranking { width: 36px; height: 36px; font-size: 1.1rem; }
+            .menu-mobile { display: block; }
+            .nav-wrapper { display: none; }
+            .nav-wrapper.active { display: block; width: 100%; margin-top: 16px; }
+            header .container { flex-wrap: wrap; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo" onclick="window.location.href='../index.html'">
+                <i class="fas fa-check-circle"></i>
+                <h1>Aprobado<span>Ya</span></h1>
+            </div>
+            <div class="nav-container">
+                <div class="nav-wrapper" id="navWrapper">
+                    <nav>
+                        <ul><li><a href="../index.html">Inicio</a></li><li><a href="../temas/index.html">Temas</a></li><li><a href="../test/index.html">Test</a></li><li><a href="../simulacro/index.html">Simulacro</a></li><li><a href="../ranking/index.html" class="active">Ranking</a></li><li><a href="../mini-retos/index.html">🏎️ Mini Retos</a></li></ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="user-zone" id="userZone"></div>
+            <button class="menu-mobile" id="menuMobileBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-trophy"></i> Ranking de Usuarios</h1>
+            <p>Compara tus estadísticas reales con otros estudiantes</p>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <div class="ranking-stats" id="rankingStats"></div>
+            <div class="ranking-table">
+                <div class="ranking-header">
+                    <div>🏆 Posición</div>
+                    <div>👤 Usuario</div>
+                    <div>📊 Media</div>
+                    <div>🎯 Mejor</div>
+                    <div>📚 Tests</div>
+                </div>
+                <div id="rankingList">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Cargando ranking...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4>AprobadoYa</h4><p>Tu plataforma para aprobar el carnet de conducir al primer intento. Aprende, practica y aprueba.</p></div>
+                <div class="footer-col"><h4>Enlaces rápidos</h4><ul><li><a href="../index.html">Inicio</a></li><li><a href="../temas/index.html">Temas oficiales</a></li><li><a href="../test/index.html">Tests DGT</a></li><li><a href="../simulacro/index.html">Simulacro examen</a></li></ul></div>
+                <div class="footer-col"><h4>Información</h4><ul><li><a href="../sobre-nosotros.html">Sobre nosotros</a></li><li><a href="../preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="../contacto.html">Contacto</a></li><li><a href="../aviso-legal.html">Aviso legal</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>© <span class="aya-year">2025</span> AprobadoYa | Todos los derechos reservados</p><p class="footer-note">Plataforma educativa independiente. No oficial de la DGT.</p></div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { auth, onAuthStateChanged, signOut } from '../js/firebase-init.js';
+        import { renderUserZone } from '../js/global-auth.js';
+        import { collection, getDocs, query, orderBy, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { db } from '../js/firebase-init.js';
+        
+        function getMedalla(pos) {
+            if (pos === 0) return '<span class="medalla-icono">🥇</span>';
+            if (pos === 1) return '<span class="medalla-icono">🥈</span>';
+            if (pos === 2) return '<span class="medalla-icono">🥉</span>';
+            return `<span style="font-weight:700">${pos + 1}º</span>`;
+        }
+
+        function getPosicionClass(pos) {
+            if (pos === 0) return 'oro';
+            if (pos === 1) return 'plata';
+            if (pos === 2) return 'bronce';
+            return '';
+        }
+        
+        async function obtenerNombreUsuario(userId) {
+            try {
+                const userRef = doc(db, "usuarios", userId);
+                const userDoc = await getDoc(userRef);
+                if (userDoc.exists()) {
+                    return userDoc.data().nombre || 'Usuario';
+                }
+            } catch (error) {
+                console.error("Error:", error);
+            }
+            return 'Usuario';
+        }
+
+        async function renderRanking() {
+            const rankingList = document.getElementById('rankingList');
+            const statsContainer = document.getElementById('rankingStats');
+            const currentUser = auth.currentUser;
+            
+            try {
+                // Obtener todos los usuarios de Firestore
+                const usersRef = collection(db, "usuarios");
+                const q = query(usersRef, orderBy("mediaAciertos", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                const ranking = [];
+                querySnapshot.forEach((doc) => {
+                    ranking.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+                
+                if (ranking.length === 0) {
+                    rankingList.innerHTML = '<div class="empty-ranking"><i class="fas fa-trophy"></i><p>No hay usuarios registrados aún. ¡Sé el primero!</p></div>';
+                    statsContainer.innerHTML = '';
+                    return;
+                }
+                
+                // Calcular estadísticas globales
+                const totalUsuarios = ranking.length;
+                const mediaGlobal = ranking.length > 0 
+                    ? Math.round(ranking.reduce((sum, u) => sum + (u.mediaAciertos || 0), 0) / ranking.length) 
+                    : 0;
+                const mejorMedia = ranking[0]?.mediaAciertos || 0;
+                const totalTestsGlobal = ranking.reduce((sum, u) => sum + (u.testsRealizados || 0), 0);
+                
+                statsContainer.innerHTML = `
+                    <div class="ranking-stat-card">
+                        <div class="ranking-stat-number">${totalUsuarios}</div>
+                        <div class="ranking-stat-label">👥 Usuarios</div>
+                        <div class="ranking-stat-icon"><i class="fas fa-users"></i></div>
+                    </div>
+                    <div class="ranking-stat-card">
+                        <div class="ranking-stat-number">${mediaGlobal}%</div>
+                        <div class="ranking-stat-label">📊 Media global</div>
+                        <div class="ranking-stat-icon"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <div class="ranking-stat-card">
+                        <div class="ranking-stat-number">${mejorMedia}%</div>
+                        <div class="ranking-stat-label">🏆 Mejor media</div>
+                        <div class="ranking-stat-icon"><i class="fas fa-crown"></i></div>
+                    </div>
+                    <div class="ranking-stat-card">
+                        <div class="ranking-stat-number">${totalTestsGlobal}</div>
+                        <div class="ranking-stat-label">📚 Tests totales</div>
+                        <div class="ranking-stat-icon"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                `;
+                
+                rankingList.innerHTML = ranking.map((user, idx) => {
+                    const isCurrentUser = currentUser && currentUser.uid === user.id;
+                    const posClass = getPosicionClass(idx);
+                    const medalla = getMedalla(idx);
+                    const userAvatar = user.avatar || "🚗";
+                    const media = user.mediaAciertos || 0;
+                    const mejor = user.mejorResultado || 0;
+                    const tests = user.testsRealizados || 0;
+                    const nombre = user.nombre || 'Usuario';
+                    
+                    return `
+                        <div class="ranking-row ${isCurrentUser ? 'current-user' : ''}" style="animation-delay: ${Math.min(idx * 0.05, 0.5)}s">
+                            <div class="posicion ${posClass}">${medalla}</div>
+                            <div class="usuario-info">
+                                <div class="avatar-ranking">${userAvatar}</div>
+                                <div class="usuario-nombre">
+                                    ${nombre}
+                                    ${idx < 3 ? `<span class="badge-top">TOP ${idx + 1}</span>` : ''}
+                                    ${isCurrentUser ? '<span class="badge-you">TÚ</span>' : ''}
+                                </div>
+                            </div>
+                            <div class="puntuacion">
+                                ${media}%
+                                <div style="font-size:0.65rem; color:#94a3b8;">media</div>
+                            </div>
+                            <div>
+                                ${mejor}%
+                                <div style="font-size:0.65rem; color:#94a3b8;">mejor</div>
+                            </div>
+                            <div>
+                                ${tests}
+                                <div style="font-size:0.65rem; color:#94a3b8;">tests</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+            } catch (error) {
+                console.error("Error al cargar ranking:", error);
+                rankingList.innerHTML = '<div class="empty-ranking"><i class="fas fa-exclamation-triangle"></i><p>Error al cargar el ranking. Asegúrate de que Firestore está configurado correctamente.</p></div>';
+            }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            renderUserZone();
+            if (!user) {
+                window.location.href = '../login.html';
+            } else {
+                renderRanking();
+            }
+        });
+
+        document.getElementById('menuMobileBtn')?.addEventListener('click', () => {
+            const wrapper = document.getElementById('navWrapper');
+            if (wrapper) wrapper.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

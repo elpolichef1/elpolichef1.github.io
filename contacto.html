@@ -6,7 +6,7 @@
     <title>Contacto | AprobadoYa</title>
     <meta name="description" content="Contacta con nosotros para resolver tus dudas sobre el carnet de conducir.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
     <!-- EmailJS SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
@@ -241,7 +241,7 @@
             .info-contacto { margin: 0 15px; }
         }
     </style>
-<link rel="stylesheet" href="css/mejoras.css">
+<link rel="stylesheet" href="../css/mejoras.css">
 </head>
 <body>
     <header>
@@ -253,15 +253,7 @@
             <div class="nav-container">
                 <div class="nav-wrapper">
                     <nav id="navMenu">
-                        <ul>
-                            <li><a href="index.html">Inicio</a></li>
-                            <li><a href="temas/index.html">Temas</a></li>
-                            <li><a href="test/index.html">Test</a></li>
-                            <li><a href="simulacro/index.html">Simulacro</a></li>
-                            <li><a href="ranking/index.html">Ranking</a></li>
-                            <li><a href="mini-retos/index.html">🏎️ Mini Retos</a></li>
-                            <li><a href="contacto.html" class="active">Contacto</a></li>
-                        </ul>
+                        <ul><li><a href="../index.html">Inicio</a></li><li><a href="../temas/index.html">Temas</a></li><li><a href="../test/index.html">Test</a></li><li><a href="../simulacro/index.html">Simulacro</a></li><li><a href="../ranking/index.html">Ranking</a></li><li><a href="../mini-retos/index.html">🏎️ Mini Retos</a></li></ul>
                     </nav>
                 </div>
             </div>
@@ -272,7 +264,7 @@
 
     <div class="page-header">
         <div class="container">
-            <h1><i class="fas fa-envelope"></i> Contacto</h1>
+            <h1><i class="fas fa-envelope"></i> Contacto Autoescuelas</h1>
             <p>📧 ¿Tienes alguna duda? Estamos aquí para ayudarte</p>
         </div>
     </div>
@@ -292,7 +284,7 @@
 
                     <form id="formContacto">
                         <div class="form-group">
-                            <label><i class="fas fa-user"></i> Nombre completo</label>
+                            <label><i class="fas fa-user"></i> Nombre De Autoescuelas</label>
                             <input type="text" id="nombre" placeholder="Ej: Carlos Pérez" required>
                         </div>
 
@@ -304,12 +296,7 @@
                         <div class="form-group">
                             <label><i class="fas fa-tag"></i> Asunto</label>
                             <select id="asunto">
-                                <option value="Duda sobre el temario">📚 Duda sobre el temario</option>
-                                <option value="Problema con tests">❓ Problema con los tests</option>
-                                <option value="Sugerencia">💡 Sugerencia o mejora</option>
-                                <option value="Información de permisos">📄 Información de permisos</option>
-                                <option value="Problema técnico">🔧 Problema técnico</option>
-                                <option value="Otro">📌 Otro</option>
+                                <option value="Autoescuelas">🚗📚Precio Pack</option>
                             </select>
                         </div>
 
@@ -349,39 +336,17 @@
     <footer>
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>AprobadoYa</h4>
-                    <p>Tu plataforma para aprobar el carnet de conducir al primer intento.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Enlaces rápidos</h4>
-                    <ul>
-                        <li><a href="index.html">Inicio</a></li>
-                        <li><a href="temas/index.html">Temas</a></li>
-                        <li><a href="test/index.html">Test</a></li>
-                        <li><a href="simulacro/index.html">Simulacro</a></li>
-                        <li><a href="mini-retos/index.html">Mini Retos</a></li>
-                        <li><a href="contacto.html">Contacto</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Información</h4>
-                    <ul>
-                        <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
-                        <li><a href="contacto.html">Contacto</a></li>
-                        <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
-                    </ul>
-                </div>
+                <div class="footer-col"><h4>AprobadoYa</h4><p>Tu plataforma para aprobar el carnet de conducir al primer intento. Aprende, practica y aprueba.</p></div>
+                <div class="footer-col"><h4>Enlaces rápidos</h4><ul><li><a href="../index.html">Inicio</a></li><li><a href="../temas/index.html">Temas oficiales</a></li><li><a href="../test/index.html">Tests DGT</a></li><li><a href="../simulacro/index.html">Simulacro examen</a></li></ul></div>
+                <div class="footer-col"><h4>Información</h4><ul><li><a href="../sobre-nosotros.html">Sobre nosotros</a></li><li><a href="../preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="../contacto.html">Contacto</a></li><li><a href="../aviso-legal.html">Aviso legal</a></li></ul></div>
             </div>
-            <div class="footer-bottom">
-                <p>© 2025 AprobadoYa | Todos los derechos reservados</p>
-            </div>
+            <div class="footer-bottom"><p>© <span class="aya-year">2025</span> AprobadoYa | Todos los derechos reservados</p><p class="footer-note">Plataforma educativa independiente. No oficial de la DGT.</p></div>
         </div>
     </footer>
 
     <script type="module">
-        import { auth, onAuthStateChanged } from './js/firebase-init.js';
-        import { renderUserZone } from './js/global-auth.js';
+        import { auth, onAuthStateChanged } from '../js/firebase-init.js';
+        import { renderUserZone } from '../js/global-auth.js';
         
         // ============================================
         // CONFIGURACIÓN DE EMAILJS
@@ -475,6 +440,6 @@
             if (wrapper) wrapper.classList.toggle('active');
         });
     </script>
-<script src="js/extras.js" defer></script>
+<script src="../js/extras.js" defer></script>
 </body>
 </html>
