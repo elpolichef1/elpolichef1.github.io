@@ -151,7 +151,7 @@ export function mostrarModalPremium() {
         <div class="pm-box">
             <span class="pm-lock">🔒</span>
             <h2>Función Premium</h2>
-            <p class="pm-desc">Este reto está incluido en <strong>Premium</strong>. Puedes jugar gratis a Memoria de señales, Verdadero o Falso y Pasapalabra DGT con una cuenta.</p>
+            <p class="pm-desc">Los <strong>Mini Retos</strong> son exclusivos para usuarios Premium. Mejora tu plan para desbloquearlos.</p>
             <ul class="pm-lista">
                 <li>Todos los minijuegos desbloqueados</li>
                 <li>Sin límites ni restricciones</li>

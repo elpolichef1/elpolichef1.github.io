@@ -65,13 +65,6 @@
             font-size: 1.2rem;
             opacity: 0.9;
         }
-        .access-key { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:18px auto 0; }
-        .access-key span { display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; font-size:.82rem; font-weight:700; }
-        .access-free { color:#14532d; background:#dcfce7; }
-        .access-premium { color:#713f12; background:#fef3c7; }
-        .game-access { display:inline-flex; align-items:center; gap:6px; margin:0 0 12px; padding:5px 10px; border-radius:999px; font-size:.75rem; font-weight:800; }
-        .game-access.free { background:#dcfce7; color:#166534; }
-        .game-access.premium { background:#fef3c7; color:#854d0e; }
         
         .stats-section {
             background: white;
@@ -417,11 +410,7 @@
     <div class="page-header">
         <div class="container">
             <h1><i class="fas fa-gamepad"></i> Mini Retos</h1>
-            <p>Practica las normas de tráfico jugando: tres retos están incluidos en el plan gratuito.</p>
-            <div class="access-key" aria-label="Condiciones de acceso">
-                <span class="access-free">✓ Gratis con cuenta</span>
-                <span class="access-premium">★ Incluido en Premium</span>
-            </div>
+            <p>🎯 Pon a prueba tus conocimientos con estos divertidos minijuegos educativos</p>
         </div>
     </div>
 
@@ -470,17 +459,16 @@
             <!-- Juego destacado -->
             <div class="featured-game">
                 <div class="featured-info">
-                    <h3><i class="fas fa-trophy"></i> Empieza gratis</h3>
-                    <p>🧠 Memoria de señales: encuentra las parejas y repasa las señales de tráfico a tu ritmo.</p>
+                    <h3><i class="fas fa-trophy"></i> Juego Destacado</h3>
+                    <p>🏎️ Carrera de preguntas - ¡Lleva tu coche hasta la meta acertando preguntas!</p>
                 </div>
-                <button class="featured-btn" onclick="window.location.href='juego-memoria.html'">Jugar gratis →</button>
+                <button class="featured-btn" onclick="window.location.href='juego-carrera.html'">Jugar ahora →</button>
             </div>
 
             <!-- Grid de juegos -->
             <div class="games-grid">
-                <div class="game-card" data-access="premium" onclick="window.location.href='multijugador/lobby.html'">
+                <div class="game-card" onclick="window.location.href='multijugador/lobby.html'">
                     <span class="game-badge badge-medio">⚡ Medio</span>
-                    <span class="game-access premium"><i class="fas fa-star"></i> Premium</span>
                     <div class="game-icon">🏎️💨</div>
                     <div class="game-info">
                         <h3>Carrera de preguntas</h3>
@@ -494,9 +482,8 @@
                     </div>
                 </div>
 
-                <div class="game-card" data-access="free" onclick="window.location.href='juego-memoria.html'">
+                <div class="game-card" onclick="window.location.href='juego-memoria.html'">
                     <span class="game-badge badge-facil">🎯 Fácil</span>
-                    <span class="game-access free"><i class="fas fa-unlock"></i> Gratis con cuenta</span>
                     <div class="game-icon">🧠🪧</div>
                     <div class="game-info">
                         <h3>Memoria de señales</h3>
@@ -510,9 +497,8 @@
                     </div>
                 </div>
 
-                <div class="game-card" data-access="free" onclick="window.location.href='juego-verdadero-falso.html'">
+                <div class="game-card" onclick="window.location.href='juego-verdadero-falso.html'">
                     <span class="game-badge badge-facil">🎯 Fácil</span>
-                    <span class="game-access free"><i class="fas fa-unlock"></i> Gratis con cuenta</span>
                     <div class="game-icon">✅❌</div>
                     <div class="game-info">
                         <h3>Verdadero o Falso</h3>
@@ -526,9 +512,8 @@
                     </div>
                 </div>
 
-                <div class="game-card" data-access="premium" onclick="window.location.href='juego-rapido.html'">
+                <div class="game-card" onclick="window.location.href='juego-rapido.html'">
                     <span class="game-badge badge-dificil">🔥 Difícil</span>
-                    <span class="game-access premium"><i class="fas fa-star"></i> Premium</span>
                     <div class="game-icon">⚡⏱️</div>
                     <div class="game-info">
                         <h3>Ráfaga de preguntas</h3>
@@ -542,9 +527,8 @@
                     </div>
                 </div>
 
-                <div class="game-card" data-access="premium" onclick="window.location.href='juego-arcade.html'">
+                <div class="game-card" onclick="window.location.href='juego-arcade.html'">
                     <span class="game-badge badge-medio">⚡ Medio</span>
-                    <span class="game-access premium"><i class="fas fa-star"></i> Premium</span>
                     <div class="game-icon">🎮🚦</div>
                     <div class="game-info">
                         <h3>Arcade de señales</h3>
@@ -557,9 +541,8 @@
                         <div class="btn-jugar">🎮 ¡Jugar ahora!</div>
                     </div>
                 </div>
-<div class="game-card" data-access="free" onclick="window.location.href='juego-pasapalabra.html'">
+<div class="game-card" onclick="window.location.href='juego-pasapalabra.html'">
     <span class="game-badge badge-medio">⚡ Medio</span>
-    <span class="game-access free"><i class="fas fa-unlock"></i> Gratis con cuenta</span>
     <div class="game-icon">🅰️🅱️</div>
     <div class="game-info">
         <h3>Pasapalabra DGT</h3>
@@ -572,9 +555,8 @@
         <div class="btn-jugar">🎮 ¡Jugar ahora!</div>
     </div>
 </div>
-                <div class="game-card" data-access="premium" onclick="window.location.href='juego-alcoholemia.html'">
+                <div class="game-card" onclick="window.location.href='juego-alcoholemia.html'">
                     <span class="game-badge badge-medio">🍺 Medio</span>
-                    <span class="game-access premium"><i class="fas fa-star"></i> Premium</span>
                     <div class="game-icon">🍻🚔</div>
                     <div class="game-info">
                         <h3>Alcoholemia y Sanciones</h3>
@@ -621,7 +603,8 @@
     </footer>
 
     <script type="module">
-    import { initAuthListener, renderUserZone } from '../js/global-auth.js';
+    import { auth, onAuthStateChanged } from '../js/firebase-init.js';
+    import { renderUserZone } from '../js/global-auth.js';
     import { esPremium, mostrarModalPremium } from '../js/premium.js';
 
     // ============================================
@@ -646,7 +629,7 @@
 
             // Añadir listener propio
             el.addEventListener('click', (e) => {
-                if (esUsuarioPremium || el.dataset.access === 'free' || el.classList.contains('featured-btn')) {
+                if (esUsuarioPremium) {
                     // Si es premium → dejar pasar
                     const url = el.dataset.urlOriginal;
                     if (url) window.location.href = url;
@@ -662,7 +645,7 @@
 
     // Añadir candado visual a todas las tarjetas
     function añadirCandados() {
-        document.querySelectorAll('.game-card[data-access="premium"]').forEach(card => {
+        document.querySelectorAll('.game-card').forEach(card => {
             if (card.querySelector('.premium-lock')) return;
 
             const lock = document.createElement('div');
@@ -706,7 +689,6 @@
                 50% { transform: translateY(-8px); }
             }
             .game-card { cursor: pointer; }
-            .game-card[data-access="free"] .premium-lock { display:none; }
             .game-card.bloqueada { cursor: pointer; }
             .featured-btn.bloqueada { opacity: 0.6; }
         `;
@@ -775,7 +757,7 @@
     // ARRANQUE
     // ============================================
 
-    initAuthListener((user) => {
+    onAuthStateChanged(auth, (user) => {
         renderUserZone();
 
         if (!user) {
@@ -783,18 +765,22 @@
             return;
         }
 
-        // El callback llega después de leer el plan del usuario.
-        esUsuarioPremium = esPremium();
+        // Esperar a que global-auth.js lea Firestore y sepamos el plan
+        setTimeout(() => {
+            esUsuarioPremium = esPremium();
 
-        if (!esUsuarioPremium) {
-            inyectarEstilosCandado();
-            añadirCandados();
-        }
-        interceptarClicsJuegos();
+            if (!esUsuarioPremium) {
+                inyectarEstilosCandado();
+                añadirCandados();
+            }
+            interceptarClicsJuegos();
 
-        // Las estadísticas se guardan en este navegador para todos los planes.
-        cargarEstadisticasLocal();
-        cargarHistorialLocal();
+            // Estadísticas e historial (solo si es premium)
+            if (esUsuarioPremium) {
+                cargarEstadisticasLocal();
+                cargarHistorialLocal();
+            }
+        }, 800);
     });
 
     document.getElementById('menuMobileBtn')?.addEventListener('click', () => {

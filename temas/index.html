@@ -8,46 +8,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
     <style>
+        :root { --tema-ink:#102a20; --tema-muted:#65756d; --tema-green:#17633f; --tema-lime:#b8e3c4; --tema-line:#e2ebe5; --tema-bg:#f5f8f5; }
+        body { background:var(--tema-bg); }
         .page-header {
-            text-align: center;
-            padding: 60px 0;
-            background: linear-gradient(135deg, #1a472a 0%, #0f2a1a 100%);
+            text-align: left;
+            padding: 72px 0 64px;
+            background: radial-gradient(ellipse at 86% 20%,rgba(184,227,196,.22),transparent 30%),linear-gradient(125deg,#102a20 0%,#17633f 65%,#258453 100%);
             color: white;
-            margin-bottom: 40px;
+            margin-bottom: 0;
             position: relative;
             overflow: hidden;
         }
         .page-header::before {
             content: "📚";
             position: absolute;
-            font-size: 180px;
-            opacity: 0.05;
-            bottom: -50px;
-            right: -50px;
-            transform: rotate(-15deg);
+            font-size: 260px; opacity:.07; bottom:-105px; right:5%; transform:rotate(-15deg); pointer-events:none;
         }
-        .page-header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
+        .hero-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr); gap:40px; align-items:center; position:relative; z-index:1; }
+        .hero-kicker { color:#b8e3c4; font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:0 0 14px; }
+        .page-header h1 { font-size:clamp(2.2rem,4vw,3.5rem); line-height:1.08; margin:0 0 16px; letter-spacing:-.04em; }
         .page-header h1 i {
-            color: #fbbf24;
-            margin-right: 10px;
+            color: #b8e3c4; margin-right:10px;
         }
         .page-header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            max-width: 600px;
-            margin: 0 auto;
+            font-size:1.05rem; color:rgba(255,255,255,.82); max-width:640px; margin:0; line-height:1.7;
         }
+        .hero-aside { justify-self:end; width:min(100%,290px); padding:22px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:20px; backdrop-filter:blur(8px); }
+        .hero-aside strong { display:block; font-size:2.4rem; line-height:1; margin-bottom:8px; }
+        .hero-aside span { color:rgba(255,255,255,.76); font-size:.9rem; }
+        .hero-pills { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+        .hero-pills span { border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.08); border-radius:30px; padding:7px 12px; color:#f2fff5; font-size:.82rem; }
+        .temas-main { padding-top:32px; }
         
         .global-progress {
             background: white;
-            border-radius: 25px;
-            padding: 25px 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
+            border-radius:20px; padding:22px 26px; margin-bottom:25px; box-shadow:0 8px 26px rgba(16,42,32,.05); border:1px solid var(--tema-line);
         }
         .progress-info {
             display: flex;
@@ -59,29 +54,28 @@
         }
         .progress-info span:first-child {
             font-weight: 600;
-            color: #1e293b;
+            color:var(--tema-ink);
         }
         .progress-info span:first-child i {
-            color: #fbbf24;
+            color:var(--tema-green);
             margin-right: 8px;
         }
         .progress-percent {
             font-size: 1.2rem;
             font-weight: 700;
-            color: #fbbf24;
-            background: #fef3c7;
+            color:var(--tema-green); background:#e8f5eb;
             padding: 4px 12px;
             border-radius: 30px;
         }
         .progress-bar {
             height: 10px;
-            background: #e2e8f0;
+            background:#e7eee9;
             border-radius: 10px;
             overflow: hidden;
         }
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            background:linear-gradient(90deg,#63b77e,#258453);
             border-radius: 10px;
             width: 0%;
             transition: width 0.5s ease;
@@ -89,37 +83,32 @@
         
         .temas-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 25px;
-            margin-bottom: 60px;
+            grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr)); gap:18px; margin-bottom:60px;
         }
         
         .tema-card {
             background: white;
-            border-radius: 20px;
+            border-radius:18px;
             overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; box-shadow:0 5px 20px rgba(16,42,32,.045);
             cursor: pointer;
             display: flex;
-            border: 1px solid #e2e8f0;
+            border:1px solid var(--tema-line);
             position: relative;
         }
         .tema-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            border-color: #fbbf24;
+            transform:translateY(-4px); box-shadow:0 16px 34px rgba(16,42,32,.12); border-color:#79bd8b;
         }
         .tema-number {
             width: 80px;
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            background:linear-gradient(160deg,#e2f3e5,#b9e2c3); color:#17633f;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             color: #1a472a;
             font-weight: 800;
-            font-size: 1.8rem;
+            font-size:1.7rem;
             position: relative;
         }
         .tema-number span {
@@ -134,18 +123,18 @@
         .tema-info h3 {
             font-size: 1.2rem;
             margin-bottom: 8px;
-            color: #1e293b;
+            color:var(--tema-ink);
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
         }
         .tema-info h3 i {
-            color: #fbbf24;
+            color:var(--tema-green);
             font-size: 1rem;
         }
         .tema-info p {
-            color: #64748b;
+            color:var(--tema-muted);
             font-size: 0.85rem;
             margin-bottom: 12px;
             line-height: 1.5;
@@ -154,7 +143,7 @@
             display: flex;
             gap: 15px;
             font-size: 0.7rem;
-            color: #94a3b8;
+            color:#839189;
             margin-bottom: 12px;
         }
         .tema-stats i {
@@ -165,16 +154,16 @@
         }
         .tema-progress .progress-bar {
             height: 5px;
-            background: #e2e8f0;
+            background:#e7eee9;
             border-radius: 5px;
         }
         .tema-progress .progress-fill {
-            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            background:linear-gradient(90deg,#63b77e,#258453);
         }
         .btn-marcar {
             background: none;
             border: none;
-            color: #fbbf24;
+            color:var(--tema-green);
             cursor: pointer;
             font-size: 0.75rem;
             padding: 5px 0;
@@ -185,7 +174,7 @@
             margin-top: 8px;
         }
         .btn-marcar:hover {
-            color: #f59e0b;
+            color:#124d31;
             transform: translateX(3px);
         }
         .completado-badge {
@@ -203,11 +192,36 @@
         }
         
         @media (max-width: 768px) {
-            .page-header h1 { font-size: 1.8rem; }
-            .temas-grid { grid-template-columns: 1fr; }
-            .tema-number { width: 70px; font-size: 1.5rem; }
-            .progress-info { flex-direction: column; align-items: flex-start; }
+            .page-header { padding:52px 0 46px; }
+            .hero-layout { grid-template-columns:1fr; gap:22px; }
+            .hero-aside { justify-self:start; width:auto; padding:14px 18px; }
+            .hero-aside strong { font-size:1.8rem; }
+            .temas-grid { grid-template-columns:1fr; }
+            .tema-number { width:70px; font-size:1.5rem; }
+            .progress-info { flex-direction:column; align-items:flex-start; }
         }
+        .explore-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:30px 0 14px; }
+        .explore-toolbar h2 { color:var(--tema-ink); font-size:1.35rem; margin:0; }
+        .explore-toolbar p { color:var(--tema-muted); font-size:.9rem; margin:4px 0 0; }
+        .tema-search { position:relative; width:min(100%,340px); }
+        .tema-search i { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#789083; }
+        .tema-search input { width:100%; border:1px solid var(--tema-line); border-radius:13px; padding:13px 15px 13px 42px; background:white; color:var(--tema-ink); font:inherit; outline:none; }
+        .tema-search input:focus { border-color:#5cab75; box-shadow:0 0 0 3px rgba(92,172,117,.14); }
+        .category-nav { display:flex; gap:8px; overflow-x:auto; padding:5px 1px 14px; scrollbar-width:thin; }
+        .category-chip { flex:none; border:1px solid var(--tema-line); background:white; color:#53665a; border-radius:30px; padding:9px 14px; font-family:inherit; font-size:.83rem; font-weight:600; cursor:pointer; transition:.2s; }
+        .category-chip:hover,.category-chip.active { color:white; background:#17633f; border-color:#17633f; }
+        .category-chip span { opacity:.72; margin-left:4px; }
+        .tema-card[hidden] { display:none; }
+        .tema-card { min-height:205px; }
+        .tema-number { flex:none; }
+        .tema-info { padding:21px 20px; }
+        .tema-info h3 { padding-right:34px; }
+        .tema-category { display:inline-flex; align-items:center; gap:6px; color:#39714c; background:#edf7ef; border-radius:20px; padding:5px 9px; font-size:.69rem; font-weight:700; margin:0 0 10px; }
+        .tema-info p { min-height:2.6em; }
+        .tema-stats { gap:12px; flex-wrap:wrap; }
+        .empty-state { display:none; text-align:center; padding:36px 20px; color:var(--tema-muted); background:white; border:1px dashed #cbd9ce; border-radius:18px; margin-bottom:48px; }
+        .tema-card:focus-visible { outline:3px solid #5cab75; outline-offset:3px; }
+        @media (prefers-reduced-motion:reduce) { .tema-card,.category-chip { transition:none; } }
     </style>
 <link rel="stylesheet" href="../css/mejoras.css">
 </head>
@@ -239,13 +253,17 @@
 
     <div class="page-header">
         <div class="container">
-            <h1><i class="fas fa-book-open"></i> Temas Oficiales DGT</h1>
-            <p>Los 20 temas que necesitas dominar para aprobar el examen teórico del carnet de conducir (clase B)</p>
+            <div class="hero-layout">
+              <div><p class="hero-kicker">Tu ruta hacia el aprobado</p><h1><i class="fas fa-book-open"></i> Temario de conducir, claro y organizado</h1>
+              <p>Explora los 20 temas del permiso B, encuentra cada concepto clave y avanza a tu ritmo con tu progreso guardado.</p>
+              <div class="hero-pills"><span>🚦 Semáforos y señales</span><span>↔️ Carriles y circulación</span><span>🛡️ Seguridad vial</span></div></div>
+              <div class="hero-aside"><strong>20 temas</strong><span>Todo el temario en un solo lugar</span></div>
+            </div>
         </div>
     </div>
 
     <main>
-        <div class="container">
+        <div class="container temas-main">
             <div class="global-progress">
                 <div class="progress-info">
                     <span><i class="fas fa-chart-line"></i> Progreso general de estudio</span>
@@ -259,7 +277,10 @@
                 </p>
             </div>
 
+            <div class="explore-toolbar"><div><h2>Explora el temario</h2><p id="resultadoTemas">20 temas para estudiar</p></div><label class="tema-search"><i class="fas fa-search" aria-hidden="true"></i><input id="buscarTema" type="search" placeholder="Busca señales, carriles, seguridad…" aria-label="Buscar temas"></label></div>
+            <nav class="category-nav" id="categoryNav" aria-label="Filtrar temas por categoría"></nav>
             <div class="temas-grid" id="temasGrid"></div>
+            <div class="empty-state" id="emptyState">No encontramos temas con esa búsqueda. Prueba con otra palabra.</div>
         </div>
     </main>
 
@@ -301,26 +322,26 @@
         
         // ==================== DATOS DE LOS TEMAS ====================
         const temas = [
-            { numero: 1, nombre: "Normas generales de circulación", descripcion: "Prioridades, normas básicas, obligaciones de conductores", preguntas: 25, icono: "📌", url: "tema1.html" },
-            { numero: 2, nombre: "Señales de tráfico", descripcion: "Verticales, horizontales, semáforos, agentes, balizamiento", preguntas: 30, icono: "🪧", url: "tema2.html" },
-            { numero: 3, nombre: "Circulación en vías urbanas e interurbanas", descripcion: "Velocidades, adelantamientos, posiciones en calzada", preguntas: 25, icono: "🛣️", url: "tema3.html" },
-            { numero: 4, nombre: "Maniobras", descripcion: "Incorporaciones, cambios de sentido, marcha atrás, estacionamiento", preguntas: 20, icono: "🔄", url: "tema4.html" },
-            { numero: 5, nombre: "Velocidad y distancia de seguridad", descripcion: "Límites de velocidad, distancias, factores que afectan", preguntas: 20, icono: "📊", url: "tema5.html" },
-            { numero: 6, nombre: "Conducción en condiciones adversas", descripcion: "Lluvia, niebla, hielo, nieve, noche, túneles", preguntas: 20, icono: "🌧️", url: "tema6.html" },
-            { numero: 7, nombre: "Vehículos", descripcion: "Documentación, ITV, mantenimiento, elementos de seguridad", preguntas: 20, icono: "🚗", url: "tema7.html" },
-            { numero: 8, nombre: "Conductores", descripcion: "Permisos, licencias, documentación, puntos del carnet", preguntas: 20, icono: "👤", url: "tema8.html" },
-            { numero: 9, nombre: "Alcoholemia y drogas", descripcion: "Efectos, límites, sanciones, controles", preguntas: 20, icono: "🍺", url: "tema9.html" },
-            { numero: 10, nombre: "Seguridad vial activa y pasiva", descripcion: "ABS, airbag, cinturón, SRI, sistemas de retención infantil", preguntas: 20, icono: "🛡️", url: "tema10.html" },
-            { numero: 11, nombre: "Transporte de mercancías y personas", descripcion: "Normativa específica, tacógrafo, limitadores", preguntas: 15, icono: "🚚", url: "tema11.html" },
-            { numero: 12, nombre: "Vehículos especiales y prioritarios", descripcion: "Ambulancias, policía, bomberos, grúas", preguntas: 15, icono: "🚑", url: "tema12.html" },
-            { numero: 13, nombre: "Accidentes de tráfico", descripcion: "Actuación, primeros auxilios, señalización", preguntas: 15, icono: "⚠️", url: "tema13.html" },
-            { numero: 14, nombre: "Factores de riesgo", descripcion: "Fatiga, sueño, distracciones, teléfono móvil", preguntas: 15, icono: "😴", url: "tema14.html" },
-            { numero: 15, nombre: "Medio ambiente", descripcion: "Contaminación, conducción eficiente, etiquetas ambientales", preguntas: 15, icono: "🌿", url: "tema15.html" },
-            { numero: 16, nombre: "Permiso de conducir por puntos", descripcion: "Sistema de puntos, pérdida, recuperación", preguntas: 15, icono: "⭐", url: "tema16.html" },
-            { numero: 17, nombre: "ITV y documentación del vehículo", descripcion: "Frecuencia, procedimiento, inspecciones", preguntas: 15, icono: "🔧", url: "tema17.html" },
-            { numero: 18, nombre: "Seguros de automóvil", descripcion: "Obligatoriedad, coberturas, partes amistosos", preguntas: 15, icono: "📋", url: "tema18.html" },
-            { numero: 19, nombre: "Movilidad y nuevas tecnologías", descripcion: "Vehículos eléctricos, ZBE, VMP, car sharing", preguntas: 15, icono: "🔌", url: "tema19.html" },
-            { numero: 20, nombre: "Legislación específica", descripcion: "Normas autonómicas, nuevas actualizaciones DGT", preguntas: 15, icono: "📜", url: "tema20.html" }
+            { numero: 1, nombre: "Normas generales de circulación", descripcion: "Prioridades, normas básicas, obligaciones de conductores", preguntas: 25, icono: "📌", categoria:"Normas y circulación", url: "tema1.html" },
+            { numero: 2, nombre: "Señales de tráfico", descripcion: "Verticales, horizontales, semáforos, agentes, balizamiento y marcas viales", preguntas: 30, icono: "🚦", categoria:"Señales y vía", etiquetas:"señales semáforos carriles marcas viales agentes", url: "tema2.html" },
+            { numero: 3, nombre: "Circulación en vías urbanas e interurbanas", descripcion: "Velocidades, adelantamientos, carriles y posiciones en calzada", preguntas: 25, icono: "🛣️", categoria:"Normas y circulación", etiquetas:"carriles carretera ciudad autopista", url: "tema3.html" },
+            { numero: 4, nombre: "Maniobras", descripcion: "Incorporaciones, cambios de sentido, marcha atrás, estacionamiento", preguntas: 20, icono: "🔄", categoria:"Normas y circulación", url: "tema4.html" },
+            { numero: 5, nombre: "Velocidad y distancia de seguridad", descripcion: "Límites de velocidad, distancias, factores que afectan", preguntas: 20, icono: "📊", categoria:"Normas y circulación", url: "tema5.html" },
+            { numero: 6, nombre: "Conducción en condiciones adversas", descripcion: "Lluvia, niebla, hielo, nieve, noche, túneles", preguntas: 20, icono: "🌧️", categoria:"Conducción segura", url: "tema6.html" },
+            { numero: 7, nombre: "Vehículos", descripcion: "Documentación, ITV, mantenimiento, elementos de seguridad", preguntas: 20, icono: "🚗", categoria:"Vehículos y documentación", url: "tema7.html" },
+            { numero: 8, nombre: "Conductores", descripcion: "Permisos, licencias, documentación, puntos del carnet", preguntas: 20, icono: "👤", categoria:"Personas y responsabilidad", url: "tema8.html" },
+            { numero: 9, nombre: "Alcoholemia y drogas", descripcion: "Efectos, límites, sanciones, controles", preguntas: 20, icono: "🍺", categoria:"Personas y responsabilidad", url: "tema9.html" },
+            { numero: 10, nombre: "Seguridad vial activa y pasiva", descripcion: "ABS, airbag, cinturón, SRI, sistemas de retención infantil", preguntas: 20, icono: "🛡️", categoria:"Conducción segura", url: "tema10.html" },
+            { numero: 11, nombre: "Transporte de mercancías y personas", descripcion: "Normativa específica, tacógrafo, limitadores", preguntas: 15, icono: "🚚", categoria:"Vehículos y documentación", url: "tema11.html" },
+            { numero: 12, nombre: "Vehículos especiales y prioritarios", descripcion: "Ambulancias, policía, bomberos, grúas", preguntas: 15, icono: "🚑", categoria:"Vehículos y documentación", url: "tema12.html" },
+            { numero: 13, nombre: "Accidentes de tráfico", descripcion: "Actuación, primeros auxilios, señalización", preguntas: 15, icono: "⚠️", categoria:"Conducción segura", url: "tema13.html" },
+            { numero: 14, nombre: "Factores de riesgo", descripcion: "Fatiga, sueño, distracciones, teléfono móvil", preguntas: 15, icono: "😴", categoria:"Conducción segura", url: "tema14.html" },
+            { numero: 15, nombre: "Medio ambiente", descripcion: "Contaminación, conducción eficiente, etiquetas ambientales", preguntas: 15, icono: "🌿", categoria:"Movilidad y entorno", url: "tema15.html" },
+            { numero: 16, nombre: "Permiso de conducir por puntos", descripcion: "Sistema de puntos, pérdida, recuperación", preguntas: 15, icono: "⭐", categoria:"Personas y responsabilidad", url: "tema16.html" },
+            { numero: 17, nombre: "ITV y documentación del vehículo", descripcion: "Frecuencia, procedimiento, inspecciones", preguntas: 15, icono: "🔧", categoria:"Vehículos y documentación", url: "tema17.html" },
+            { numero: 18, nombre: "Seguros de automóvil", descripcion: "Obligatoriedad, coberturas, partes amistosos", preguntas: 15, icono: "📋", categoria:"Personas y responsabilidad", url: "tema18.html" },
+            { numero: 19, nombre: "Movilidad y nuevas tecnologías", descripcion: "Vehículos eléctricos, ZBE, VMP, car sharing", preguntas: 15, icono: "🔌", categoria:"Movilidad y entorno", url: "tema19.html" },
+            { numero: 20, nombre: "Legislación específica", descripcion: "Normas autonómicas, nuevas actualizaciones DGT", preguntas: 15, icono: "📜", categoria:"Personas y responsabilidad", url: "tema20.html" }
         ];
 
         // Funciones de progreso (usando localStorage para temas)
@@ -366,13 +387,13 @@
                 const progressPercent = estudiado ? 100 : 0;
                 
                 return `
-                    <div class="tema-card" onclick="window.location.href='${tema.url}'">
+                    <article class="tema-card" tabindex="0" role="link" aria-label="Abrir tema ${tema.numero}: ${tema.nombre}" data-category="${tema.categoria}" data-search="${tema.nombre} ${tema.descripcion} ${tema.etiquetas || ''} ${tema.categoria}" onclick="window.location.href='${tema.url}'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='${tema.url}'}">
                         <div class="tema-number">
                             ${tema.icono}
                             <span>Tema ${tema.numero}</span>
                         </div>
                         <div class="tema-info">
-                            <h3>
+                            <span class="tema-category"><i class="fas fa-layer-group"></i> ${tema.categoria}</span><h3>
                                 ${tema.nombre}
                                 ${estudiado ? '<i class="fas fa-check-circle" style="color:#10b981; font-size:0.9rem;"></i>' : ''}
                             </h3>
@@ -392,10 +413,38 @@
                             </button>
                         </div>
                         ${estudiado ? '<div class="completado-badge"><i class="fas fa-check"></i> Completado</div>' : ''}
-                    </div>
+                    </article>
                 `;
             }).join('');
         }
+
+        const categorias = ['Todos', ...new Set(temas.map(t => t.categoria))];
+        const categoryNav = document.getElementById('categoryNav');
+        let categoriaActiva = 'Todos';
+        categoryNav.innerHTML = categorias.map(categoria => {
+            const cantidad = categoria === 'Todos' ? temas.length : temas.filter(t => t.categoria === categoria).length;
+            return `<button type="button" class="category-chip${categoria === 'Todos' ? ' active' : ''}" data-category-filter="${categoria}">${categoria}<span>${cantidad}</span></button>`;
+        }).join('');
+        function filtrarTemas() {
+            const termino = document.getElementById('buscarTema').value.trim().toLocaleLowerCase('es');
+            let visibles = 0;
+            document.querySelectorAll('.tema-card').forEach(card => {
+                const coincideCategoria = categoriaActiva === 'Todos' || card.dataset.category === categoriaActiva;
+                const coincideTexto = card.dataset.search.toLocaleLowerCase('es').includes(termino);
+                card.hidden = !(coincideCategoria && coincideTexto);
+                if (!card.hidden) visibles++;
+            });
+            document.getElementById('resultadoTemas').textContent = `${visibles} ${visibles === 1 ? 'tema disponible' : 'temas disponibles'}`;
+            document.getElementById('emptyState').style.display = visibles ? 'none' : 'block';
+        }
+        categoryNav.addEventListener('click', event => {
+            const button = event.target.closest('[data-category-filter]');
+            if (!button) return;
+            categoriaActiva = button.dataset.categoryFilter;
+            categoryNav.querySelectorAll('.category-chip').forEach(chip => chip.classList.toggle('active', chip === button));
+            filtrarTemas();
+        });
+        document.getElementById('buscarTema').addEventListener('input', filtrarTemas);
 
         // Inicializar cuando cambia el usuario
         onAuthStateChanged(auth, (user) => {
