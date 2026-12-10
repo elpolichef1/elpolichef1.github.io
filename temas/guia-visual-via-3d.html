@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guía visual interactiva para entender las partes de una vía y cómo circular por sus carriles.">
+<title>Así se organiza una vía | Guía visual</title>
+<style>
+:root{color-scheme:light;--ink:#172a24;--muted:#607269;--green:#17633f;--lime:#c8edcf;--paper:#f5f8f5;--line:#dfe9e1;--amber:#f5c451}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{padding:42px 0 34px;background:radial-gradient(ellipse at 86% 20%,rgba(200,237,207,.18),transparent 30%),linear-gradient(125deg,#102a20,#17633f 74%,#278451);color:white}
+.eyebrow{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#c8edcf;margin:0 0 10px}h1{font-size:clamp(2rem,4vw,3.35rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 12px}.intro{max-width:720px;color:#e0eee4;margin:0;font-size:1.04rem}
+main{padding:30px 0 56px}.diagram-card,.info-card{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 32px rgba(23,54,36,.06)}.diagram-card{overflow:hidden}.diagram-top{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.diagram-top h2{font-size:1.12rem;margin:0}.tag{border-radius:20px;background:#edf7ef;color:#266342;font-size:.78rem;font-weight:700;padding:6px 11px}
+.scene{background:linear-gradient(#e9f4f4 0%,#dcefe9 56%,#b5d7b8 56%,#a9d0ad);padding:10px 12px 0}.scene svg{display:block;width:100%;height:auto;max-height:510px}.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 22px 22px}.part{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px 12px;color:var(--ink);font:inherit;cursor:pointer;transition:.18s}.part:hover,.part[aria-pressed=true]{border-color:#68ae7d;background:#f1f8f2;transform:translateY(-1px)}.num{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#17633f;color:white;font-size:.82rem;font-weight:800}.part span:last-child{font-size:.88rem;font-weight:700}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}.info-card{padding:23px}.info-card h2{font-size:1.2rem;margin:0 0 8px}.info-card p{color:var(--muted);margin:0}.callout{border-left:4px solid var(--amber);background:#fff8e6;border-radius:0 12px 12px 0;padding:14px 16px;margin-top:16px;color:#4f482f}.steps{display:grid;gap:12px;margin:14px 0 0;padding:0;list-style:none}.steps li{display:flex;gap:11px;align-items:flex-start;color:#52655a}.steps b{color:var(--green)}footer{padding:18px 0 28px;color:#77867d;text-align:center;font-size:.8rem}
+svg .road{fill:#4a5555}svg .shoulder{fill:#737d79}svg .median{fill:#5d9561}svg .edge{stroke:#f6f7ee;stroke-width:3}svg .lane{stroke:#fff9de;stroke-width:3;stroke-dasharray:12 11}svg .mark{cursor:pointer}svg .mark circle{fill:#17633f;stroke:white;stroke-width:3}svg .mark text{fill:white;font-size:17px;font-weight:800;text-anchor:middle;dominant-baseline:central}svg .mark:hover circle,svg .mark.active circle{fill:#d8991a}svg .signtext{font-family:inherit;font-weight:800;text-anchor:middle}svg .car{filter:drop-shadow(0 5px 3px #16231e66)}
+@media(max-width:720px){.wrap{width:min(100% - 24px,1120px)}header{padding:32px 0}.legend{grid-template-columns:repeat(2,1fr);padding:14px}.lower{grid-template-columns:1fr}.scene{padding:8px 0 0}.diagram-top{padding:17px 17px 0}.info-card{padding:20px}}
+@media(max-width:420px){.legend{grid-template-columns:1fr}.part{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+/* Acabado editorial */
+:root{--ink:#172a24;--muted:#607269;--green:#164b35;--lime:#d7e8dc;--paper:#f2f5f3;--line:#dce4df;--amber:#dfb54d}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em}
+header{padding:50px 0 42px;background:linear-gradient(112deg,#142c24 0%,#1d4935 72%,#285740 100%);border-bottom:4px solid #d6b45e}
+.eyebrow{font-size:.7rem;letter-spacing:.18em;color:#d9c47e;margin-bottom:13px}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:680;letter-spacing:-.045em}
+.intro{max-width:660px;color:#d8e2dc;font-size:1rem}
+main{padding-top:27px}
+.diagram-card,.info-card{border-color:#dbe3de;border-radius:16px;box-shadow:0 6px 22px rgba(24,43,33,.055)}
+.diagram-top{padding:19px 22px 14px}.diagram-top h2{font-size:1rem;letter-spacing:-.01em}
+.tag{border:1px solid #d9e3dc;background:#f3f6f3;color:#52675a;font-size:.72rem;letter-spacing:.035em;text-transform:uppercase}
+.scene{padding:0;background:#e6eeea}
+.legend{border-top:1px solid #edf0ed;padding:16px 20px 20px;gap:8px}
+.part{border-radius:9px;padding:10px 11px}.part:hover,.part[aria-pressed=true]{border-color:#789986;background:#f3f7f4;transform:none}.num{background:#234d38;width:27px;height:27px}
+.lower{gap:14px}.info-card{padding:21px}.info-card h2{font-size:1.04rem}.info-card p,.steps li{font-size:.92rem;color:#59685f}
+.callout{border-left-width:3px;background:#f8f6ef;color:#514b3c;border-radius:4px 9px 9px 4px;font-size:.9rem}
+.steps{gap:10px}.steps .num{width:26px;height:26px;font-size:.75rem}
+footer{font-size:.76rem;color:#738078}
+svg .mark circle{fill:#234d38;stroke:#f6f8f5;stroke-width:3;filter:drop-shadow(0 2px 3px #14271c55)}
+svg .mark:hover circle,svg .mark.active circle{fill:#b48727}
+svg .lane{stroke:#edf1e9;stroke-width:3;stroke-dasharray:10 12;opacity:.9}
+svg .car{filter:drop-shadow(0 4px 3px #18241f55)}
+@media(max-width:720px){header{padding:36px 0 32px}.diagram-top{padding:16px 16px 12px}.legend{padding:12px}}
+.header-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.header-copy{min-width:0}
+.back-button{flex:none;display:inline-flex;align-items:center;gap:9px;margin-top:2px;padding:10px 14px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.back-button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.65)}
+.back-button:focus-visible{outline:3px solid #e8c86d;outline-offset:3px}
+@media(max-width:600px){.header-inner{flex-direction:column-reverse;gap:18px}.back-button{margin:0}.header-copy{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap header-inner"><div class="header-copy"><p class="eyebrow">Guía visual · circulación</p><h1>Así se organiza una vía</h1><p class="intro">Mira la carretera en perspectiva y reconoce cada zona. Selecciona los números del dibujo o de la leyenda para descubrir para qué sirve cada elemento.</p></div><button class="back-button" type="button" onclick="history.back()" aria-label="Volver a la página anterior"><span aria-hidden="true">←</span> Volver atrás</button></div></header>
+<main class="wrap">
+<section class="diagram-card" aria-labelledby="diagram-title">
+<div class="diagram-top"><h2 id="diagram-title">Una carretera de doble sentido</h2><span class="tag">Escena ilustrada</span></div>
+<div class="scene">
+<svg viewBox="0 0 1000 500" role="img" aria-labelledby="svgtitle svgdesc">
+<title id="svgtitle">Carretera de doble sentido vista en perspectiva</title><desc id="svgdesc">Una vía se estrecha hacia el horizonte. Se muestran arcenes, dos carriles por sentido separados por una mediana, líneas de borde, señal y vehículos.</desc>
+<defs>
+<linearGradient id="asfalto" x2="0" y2="1"><stop stop-color="#687371"/><stop offset="1" stop-color="#3d4948"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#92bf87"/><stop offset="1" stop-color="#6ca36d"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bfe3eb"/><stop offset="1" stop-color="#eaf4ef"/></linearGradient>
+</defs>
+<rect width="1000" height="500" fill="url(#sky)"/>
+<!-- Horizonte, lomas y terreno: capas suaves para dar profundidad -->
+<path d="M0 191 Q105 166 190 190T355 188L0 500Z" fill="#b9d1c1"/><path d="M1000 188Q900 163 814 191T647 185L1000 500Z" fill="#b9d1c1"/>
+<path d="M0 207Q160 184 332 196L0 500Z" fill="url(#grass)"/><path d="M1000 205Q834 181 668 194L1000 500Z" fill="url(#grass)"/>
+<!-- Calzada y arcenes vistos desde un punto de fuga común -->
+<path d="M350 178L650 178L1100 500L-100 500Z" fill="#b5bdb5"/>
+<path d="M377 178L623 178L956 500L44 500Z" fill="url(#asfalto)"/>
+<path d="M365 178L377 178L44 500L-100 500Z M623 178L635 178L1100 500L956 500Z" fill="#929d94" opacity=".8"/>
+<!-- carriles: lineas convergentes -->
+<path d="M438 180 L270 500" class="lane" fill="none"/>
+<path d="M562 180 L730 500" class="lane" fill="none"/>
+<!-- eje central -->
+
+<path d="M377 178 L44 500 M623 178 L956 500" class="edge" fill="none"/>
+<!-- central reservation stripe -->
+<path d="M492 180L508 180L535 500L465 500Z" fill="#72946c"/>
+<path d="M500 183L500 500" stroke="#c5d9b7" stroke-width="2" opacity=".8"/>
+<!-- Barrera lateral de seguridad, postes a escala de perspectiva -->
+<path d="M153 254L353 182M847 254L647 182" stroke="#e1e6df" stroke-width="5" opacity=".85"/>
+<path d="M153 254L353 182M847 254L647 182" stroke="#718179" stroke-width="1.5" opacity=".85"/>
+<g stroke="#85958b" stroke-width="2" opacity=".8"><path d="M204 235v14M250 218v12M293 202v10M796 235v14M750 218v12M707 202v10"/></g>
+<!-- Árboles lejanos en silueta, mantenidos discretos -->
+<g fill="#60866d"><path d="M72 209q-4-15 9-21-3-15 12-19 15 5 10 18 13 8 6 22zM121 204q-3-11 7-16-2-12 10-14 12 4 8 14 10 6 5 16zM874 206q-3-12 7-17-2-12 11-15 12 4 8 15 10 6 4 17zM916 211q-4-15 9-21-3-15 12-19 14 5 9 18 13 8 6 22z"/></g>
+<!-- road signs -->
+<g transform="translate(789 166)"><path d="M0 30v75" stroke="#66756d" stroke-width="4"/><rect x="-33" y="0" width="66" height="37" rx="3" fill="#1e6244" stroke="#f2f5ee" stroke-width="2"/><text x="0" y="15" class="signtext" font-size="10" fill="white">SALIDA</text><path d="M-12 26h23m0 0-6-5m6 5-6 5" stroke="white" stroke-width="1.7" fill="none"/></g>
+<!-- Vehículos con volumen, lunas, ópticas y ruedas visibles -->
+<g class="car" transform="translate(356 365) scale(.78)">
+ <ellipse cx="0" cy="30" rx="43" ry="13" fill="#24352f" opacity=".3"/>
+ <path d="M-39 25l-3-9 4-25q2-10 11-15l8-16q4-8 13-9l13 1q10 1 15 10l9 16q9 5 12 14l4 23-5 10-9 5h-62z" fill="#26352f"/>
+ <path d="M-34 18l3-25q2-8 9-11l9-17q3-5 9-5l10 1q7 1 10 7l9 17q7 4 8 11l3 22-7 8h-56z" fill="#d5a74a"/>
+ <path d="M-20-20l8-15q2-4 7-5l9 1q6 1 9 6l8 14q-19 5-41-1z" fill="#789496" stroke="#d5e0dc" stroke-width="2"/>
+ <path d="M-16-22l-5 9M15-22l5 9" stroke="#d4e5e0" stroke-width="1.3"/>
+ <path d="M-23-8q23 6 46 0M-27 4q27 7 54 0" fill="none" stroke="#efcf83" stroke-width="1.3" opacity=".8"/>
+ <path d="M-36 11l9-2 3 8-3 5-10-2zM36 11l-9-2-3 8 3 5 10-2z" fill="#f4d893" stroke="#fff2ca" stroke-width="1"/>
+ <path d="M-12 24h24l-2 6h-20z" fill="#53615b"/><path d="M-33 29h66" stroke="#e2d8be" stroke-width="2"/>
+ <path d="M-39-1l6 1-2 17-6-4zM39-1l-6 1 2 17 6-4z" fill="#18211f"/>
+ <path d="M-34 19l7 1M34 19l-7 1" stroke="#f2bd52" stroke-width="2"/>
+</g>
+<g class="car" transform="translate(674 427) scale(1.15)">
+ <ellipse cx="0" cy="31" rx="43" ry="13" fill="#24352f" opacity=".3"/>
+ <path d="M-39 25l-3-9 4-25q2-10 11-15l8-16q4-8 13-9l13 1q10 1 15 10l9 16q9 5 12 14l4 23-5 10-9 5h-62z" fill="#26352f"/>
+ <path d="M-34 18l3-25q2-8 9-11l9-17q3-5 9-5l10 1q7 1 10 7l9 17q7 4 8 11l3 22-7 8h-56z" fill="#e8ece8"/>
+ <path d="M-20-20l8-15q2-4 7-5l9 1q6 1 9 6l8 14q-19 5-41-1z" fill="#72939a" stroke="#f4f7f2" stroke-width="2"/>
+ <path d="M-16-22l-5 9M15-22l5 9" stroke="#d9e8e4" stroke-width="1.3"/>
+ <path d="M-23-8q23 6 46 0M-27 4q27 7 54 0" fill="none" stroke="#fff" stroke-width="1.3" opacity=".8"/>
+ <path d="M-36 11l9-2 3 8-3 5-10-2zM36 11l-9-2-3 8 3 5 10-2z" fill="#f3d9a0" stroke="#fff7de" stroke-width="1"/>
+ <path d="M-12 24h24l-2 6h-20z" fill="#53615b"/><path d="M-33 29h66" stroke="#e2e7df" stroke-width="2"/>
+ <path d="M-39-1l6 1-2 17-6-4zM39-1l-6 1 2 17 6-4z" fill="#18211f"/>
+ <path d="M-34 19l7 1M34 19l-7 1" stroke="#dc5a4a" stroke-width="2"/>
+</g>
+<!-- numbered markers -->
+<g class="mark" data-id="calzada" tabindex="0" role="button" aria-label="1: Calzada"><circle cx="590" cy="285" r="16"/><text x="590" y="285">1</text></g>
+<g class="mark" data-id="carril" tabindex="0" role="button" aria-label="2: Carril derecho"><circle cx="365" cy="397" r="16"/><text x="365" y="397">2</text></g>
+<g class="mark" data-id="arcen" tabindex="0" role="button" aria-label="3: Arcén"><circle cx="130" cy="377" r="16"/><text x="130" y="377">3</text></g>
+<g class="mark" data-id="mediana" tabindex="0" role="button" aria-label="4: Separación de sentidos"><circle cx="516" cy="420" r="16"/><text x="516" y="420">4</text></g>
+<g class="mark" data-id="borde" tabindex="0" role="button" aria-label="5: Línea de borde"><circle cx="794" cy="345" r="16"/><text x="794" y="345">5</text></g>
+<g class="mark" data-id="senal" tabindex="0" role="button" aria-label="6: Señalización"><circle cx="790" cy="154" r="16"/><text x="790" y="154">6</text></g>
+</svg></div>
+<div class="legend" aria-label="Elementos de la vía">
+<button class="part" data-id="calzada" aria-pressed="true"><span class="num">1</span><span>Calzada</span></button>
+<button class="part" data-id="carril" aria-pressed="false"><span class="num">2</span><span>Carriles</span></button>
+<button class="part" data-id="arcen" aria-pressed="false"><span class="num">3</span><span>Arcén</span></button>
+<button class="part" data-id="mediana" aria-pressed="false"><span class="num">4</span><span>Separación de sentidos</span></button>
+<button class="part" data-id="borde" aria-pressed="false"><span class="num">5</span><span>Línea de borde</span></button>
+<button class="part" data-id="senal" aria-pressed="false"><span class="num">6</span><span>Señalización</span></button>
+</div>
+</section>
+<div class="lower">
+<section class="info-card" aria-live="polite" aria-labelledby="element-title"><h2 id="element-title">1. Calzada</h2><p id="element-copy">La calzada es la zona de la vía preparada para que circulen los vehículos. Se divide en carriles, que pueden tener uno o varios sentidos según el diseño. Sus límites, marcas y señales indican por dónde avanzar y qué maniobras están permitidas; por eso conviene leer el trazado con tiempo y adaptar la conducción a cada tramo.</p><div class="callout"><strong>Idea clave:</strong> observa las marcas viales y las señales para saber qué movimientos están permitidos.</div></section>
+<section class="info-card"><h2>Cómo circular con seguridad</h2><ol class="steps"><li><span class="num">1</span><span><b>Colócate:</b> mantén el vehículo dentro del carril y circula normalmente por la derecha cuando así lo establezcan las reglas de la vía. Elige con antelación el carril adecuado para tu destino.</span></li><li><span class="num">2</span><span><b>Mantén espacio:</b> adapta la distancia a la velocidad, la visibilidad y el estado del pavimento. Deja margen para frenar sin depender de una reacción brusca.</span></li><li><span class="num">3</span><span><b>Cambia con cuidado:</b> comprueba espejos y ángulo muerto, señaliza con antelación y desplázate solo cuando el espacio sea suficiente. Una señal no da prioridad por sí sola.</span></li></ol></section>
+</div>
+</main><footer><div class="wrap">Material visual de apoyo · Respeta siempre las señales y normas aplicables a cada vía.</div></footer>
+<script>
+const detalles={
+ calzada:["Calzada","La calzada es la parte de la vía destinada a la circulación de vehículos. Puede estar dividida en uno o varios carriles y organizarse para uno o ambos sentidos. La anchura, el trazado y las marcas ayudan a anticipar curvas, incorporaciones y cambios de carril. Mantén la atención lejos y cerca: mira el recorrido por delante sin dejar de controlar el espacio alrededor del vehículo."],
+ carril:["Carriles","Un carril es cada una de las franjas longitudinales en que puede dividirse la calzada. Las líneas pintadas separan o delimitan los carriles, y las flechas pueden anticipar el sentido obligatorio. En vías interurbanas se circula normalmente por el carril derecho cuando está disponible; los demás se utilizan de acuerdo con la maniobra, el tráfico y la señalización. Antes de cambiar, comprueba que puedes hacerlo con seguridad."],
+ arcen:["Arcén","El arcén es la franja longitudinal situada junto al borde exterior de la calzada. No es un carril ordinario para circular con un turismo: su uso depende del tipo de vehículo, la situación y las normas aplicables. Puede proporcionar espacio para una parada de emergencia o para usuarios autorizados. Si tienes que detenerte, busca un lugar seguro y señaliza la situación según corresponda."],
+ mediana:["Separación de sentidos","La separación central ayuda a distinguir los sentidos de circulación. En una autopista puede existir una mediana física que dificulta el paso al sentido contrario; en otras carreteras la separación puede indicarse mediante líneas pintadas. No cruces una línea continua ni invadas el sentido opuesto. Sigue el trazado, las marcas y las señales, especialmente en cruces, obras y cambios de configuración."],
+ borde:["Línea de borde","La línea de borde marca el límite lateral de la calzada y ayuda a distinguir la zona destinada a la circulación de la parte exterior. Su forma y continuidad varían según la vía. Úsala como referencia visual, sobre todo con poca luz o lluvia, pero mantén una posición estable dentro del carril y deja espacio respecto a obstáculos, ciclistas o vehículos detenidos."],
+ senal:["Señalización","La señalización organiza la circulación y comunica obligaciones, prohibiciones, advertencias o direcciones. Incluye señales verticales, marcas en el pavimento, semáforos y las indicaciones de los agentes. Observa primero las instrucciones de los agentes y atiende al resto de señales aplicables. Las marcas pueden cambiar temporalmente, por ejemplo, en una zona de obras: reduce la velocidad y ajusta tu trayectoria a lo que indiquen."]
+};
+function seleccionar(id){const d=detalles[id];if(!d)return;document.getElementById("element-title").textContent=Object.keys(detalles).indexOf(id)+1+". "+d[0];document.getElementById("element-copy").textContent=d[1];document.querySelectorAll(".part").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));document.querySelectorAll(".mark").forEach(m=>m.classList.toggle("active",m.dataset.id===id))}
+document.querySelectorAll("[data-id]").forEach(el=>{el.addEventListener("click",()=>seleccionar(el.dataset.id));if(el.classList.contains("mark"))el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();seleccionar(el.dataset.id)}})});
+</script>
+</body></html>
+
