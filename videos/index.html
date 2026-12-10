@@ -1,231 +1,124 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Videoteca | AprobadoYa</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .page-header {
-            text-align: center;
-            padding: 50px 0;
-            background: linear-gradient(135deg, #1a472a 0%, #0f2a1a 100%);
-            color: white;
-            margin-bottom: 40px;
-        }
-        .page-header h1 { font-size: 2rem; margin-bottom: 10px; }
-        .page-header h1 i { color: #fbbf24; }
-        .page-header p { opacity: 0.9; }
-        
-        .contenido-bloqueado {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 80px 20px;
-            background: white;
-            border-radius: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 60px;
-        }
-        
-        .candado-gigante {
-            font-size: 8rem;
-            color: #fbbf24;
-            margin-bottom: 30px;
-            animation: shake 0.5s ease-in-out infinite alternate;
-        }
-        
-        @keyframes shake {
-            from { transform: translateY(0px); }
-            to { transform: translateY(-10px); }
-        }
-        
-        .contenido-bloqueado h2 {
-            font-size: 2rem;
-            color: #1a472a;
-            margin-bottom: 15px;
-        }
-        
-        .contenido-bloqueado p {
-            color: #64748b;
-            font-size: 1.1rem;
-            max-width: 500px;
-            margin-bottom: 30px;
-        }
-        
-        .btn-volver {
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #1a472a;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .btn-volver:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 20px rgba(251,191,36,0.3);
-        }
-        
-        .feature-coming {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        
-        .feature-item {
-            background: #f8fafc;
-            padding: 25px;
-            border-radius: 20px;
-            text-align: center;
-        }
-        
-        .feature-item i {
-            font-size: 2rem;
-            color: #fbbf24;
-            margin-bottom: 15px;
-        }
-        
-        .feature-item h4 {
-            color: #1a472a;
-            margin-bottom: 10px;
-        }
-        
-        .feature-item p {
-            color: #64748b;
-            font-size: 0.85rem;
-        }
-        
-        @media (max-width: 768px) {
-            .candado-gigante { font-size: 5rem; }
-            .contenido-bloqueado h2 { font-size: 1.5rem; }
-        }
-    </style>
-<link rel="stylesheet" href="../css/mejoras.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lecciones visuales animadas para aprender las normas de circulación y preparar el teórico del permiso B.">
+  <title>Vídeos y lecciones visuales | AprobadoYa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/mejoras.css">
+  <style>
+    :root{--v-ink:#10291d;--v-green:#17583b;--v-gold:#f5b82e;--v-muted:#66766d;--v-line:#e4ebe6}
+    body{background:#f4f7f5;color:var(--v-ink)}
+    .video-hero{background:radial-gradient(circle at 82% 18%,rgba(245,184,46,.2),transparent 25%),linear-gradient(125deg,#10291d,#1b6845);color:white;padding:58px 0 64px}
+    .video-hero .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#ffe5a0;font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .video-hero h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;max-width:760px;margin:14px 0}
+    .video-hero p{max-width:660px;color:#d9e8df;font-size:1.05rem;line-height:1.7;margin:0}
+    .video-main{padding:34px 0 72px}
+    .video-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:24px;align-items:start}
+    .player-card,.lesson-panel{background:white;border:1px solid var(--v-line);border-radius:22px;overflow:hidden;box-shadow:0 12px 35px rgba(18,50,34,.08)}
+    .player-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--v-line)}
+    .player-top strong{font-size:.92rem}.player-top span{font-size:.78rem;color:var(--v-muted)}
+    .scene{position:relative;min-height:320px;background:linear-gradient(#cce6ef 0 48%,#dcebd4 48% 58%,#333c3b 58%);overflow:hidden;isolation:isolate}
+    .scene::before{content:"";position:absolute;inset:57% -10% -30%;background:#343e3d;transform:perspective(300px) rotateX(7deg);z-index:-1}
+    .scene::after{content:"";position:absolute;left:50%;top:61%;height:39%;border-left:4px dashed rgba(255,255,255,.72);transform:translateX(-50%);animation:dash 1s linear infinite}
+    @keyframes dash{to{border-color:rgba(255,255,255,.25)}}
+    .sun{position:absolute;width:60px;height:60px;right:13%;top:12%;border-radius:50%;background:#ffd878;box-shadow:0 0 60px #fff0ba}
+    .scene-label{position:absolute;left:18px;top:17px;background:rgba(16,41,29,.82);color:white;border-radius:999px;padding:8px 12px;font-size:.75rem;font-weight:800;z-index:5}
+    .car{position:absolute;width:76px;height:38px;left:calc(50% - 38px);top:64%;background:linear-gradient(150deg,#f6bd42,#da8f13);border:2px solid rgba(255,255,255,.85);border-radius:14px 17px 9px 9px;box-shadow:0 8px 13px #1117;z-index:3;transition:transform 1.15s ease,left 1.15s ease,top 1.15s ease}
+    .car::before{content:"";position:absolute;left:16px;right:14px;top:-12px;height:17px;background:#d6e8ea;border:2px solid #fff;border-radius:12px 12px 2px 2px}
+    .car::after{content:"";position:absolute;left:9px;bottom:-5px;width:13px;height:8px;background:#18201f;border-radius:5px;box-shadow:44px 0 #18201f}
+    .car.alt{background:linear-gradient(150deg,#eef3f1,#aebbb6);width:67px;height:35px;left:70%;top:67%;z-index:2}
+    .signal{position:absolute;right:19%;top:31%;width:30px;height:84px;border:4px solid #25322f;border-radius:9px;background:#26322f;display:grid;justify-items:center;align-content:space-around;padding:5px 0;z-index:3}
+    .signal i{width:13px;height:13px;border-radius:50%;background:#66706b;box-shadow:inset 0 1px 3px #1118}.signal i.on.red{background:#ff4d4d;box-shadow:0 0 14px #ff4d4d}.signal i.on.amber{background:#ffc247;box-shadow:0 0 14px #ffc247}.signal i.on.green{background:#47db83;box-shadow:0 0 14px #47db83}
+    .crosswalk{position:absolute;left:13%;top:59%;display:flex;gap:5px;transform:skewY(-7deg);z-index:1}.crosswalk b{width:15px;height:42px;background:#fff;opacity:.8}
+    .roundabout{display:none;position:absolute;width:180px;height:100px;border:18px solid #66736b;border-radius:50%;left:50%;top:62%;transform:translate(-50%,-20%);z-index:1;box-shadow:0 0 0 2px #fff8}
+    .roundabout::after{content:"";position:absolute;width:55px;height:30px;left:50%;top:50%;transform:translate(-50%,-50%);background:#83a777;border-radius:50%}
+    .lane-lines{display:none;position:absolute;inset:59% 0 0;background:repeating-linear-gradient(90deg,transparent 0 24%,#fff 24% 24.4%,transparent 24.4% 49%);opacity:.7}
+    .scene[data-kind="roundabout"] .roundabout,.scene[data-kind="lanes"] .lane-lines{display:block}
+    .scene[data-kind="roundabout"]::after{display:none}
+    .scene[data-kind="roundabout"] .car{left:calc(50% - 100px);top:67%;transform:rotate(-25deg)}
+    .scene[data-kind="lanes"]::after{left:35%;height:39%}
+    .scene[data-step="1"] .signal i.red,.scene[data-step="2"] .signal i.amber,.scene[data-step="3"] .signal i.green{background:#777}
+    .scene[data-step="1"] .signal i.red{background:#ff4d4d;box-shadow:0 0 14px #ff4d4d}
+    .scene[data-step="2"] .signal i.amber{background:#ffc247;box-shadow:0 0 14px #ffc247}
+    .scene[data-step="3"] .signal i.green{background:#47db83;box-shadow:0 0 14px #47db83}
+    .scene[data-step="1"] .car{transform:translateY(12px)}
+    .scene[data-step="2"] .car{transform:translateY(5px)}
+    .scene[data-step="3"] .car{transform:translateY(-46px)}
+    .scene[data-kind="roundabout"][data-step="3"] .car{left:calc(50% + 28px);top:63%;transform:rotate(0)}
+    .scene[data-kind="lanes"][data-step="2"] .car{left:calc(50% - 25px)}
+    .scene[data-kind="lanes"][data-step="3"] .car{left:calc(50% + 30px)}
+    .scene[data-kind="lanes"] .car.alt{display:block}
+    .scene:not([data-kind="lanes"]) .car.alt{display:none}
+    .scene[data-step="4"] .car{left:calc(50% + 24px);top:63%;transform:rotate(5deg)}
+    .player-controls{padding:18px 22px 22px}
+    .caption{min-height:74px;font-size:.98rem;line-height:1.65;color:#3f5147;margin-bottom:16px}
+    .caption strong{color:var(--v-ink)}
+    .progress{height:5px;background:#e8eee9;border-radius:9px;overflow:hidden;margin-bottom:16px}.progress div{height:100%;width:0;background:var(--v-gold);transition:width .25s}
+    .control-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .control-row button{border:0;border-radius:11px;padding:11px 15px;font-weight:800;cursor:pointer;background:#edf3ef;color:var(--v-ink)}
+    .control-row .play{background:var(--v-green);color:white;min-width:120px}.control-row button:hover{filter:brightness(.96)}
+    .step-count{margin-left:auto;color:var(--v-muted);font-size:.82rem;font-weight:700}
+    .lesson-panel{padding:20px}.lesson-panel h2{font-size:1.08rem;margin:0 0 13px}
+    .lesson-list{display:grid;gap:9px}
+    .lesson-choice{width:100%;display:flex;text-align:left;align-items:center;gap:12px;border:1px solid var(--v-line);background:#fff;border-radius:14px;padding:13px;cursor:pointer;color:var(--v-ink);transition:.2s}
+    .lesson-choice:hover,.lesson-choice.active{border-color:#7bb99a;background:#f0f8f3}
+    .lesson-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#e8f3ec;color:var(--v-green);display:grid;place-items:center;font-size:1.1rem}
+    .lesson-choice strong{display:block;font-size:.9rem}.lesson-choice small{display:block;color:var(--v-muted);margin-top:4px}
+    .key-card{margin-top:17px;padding:15px;border-radius:14px;background:#f5f7f5;color:#516157;font-size:.84rem;line-height:1.55}.key-card strong{display:block;color:var(--v-ink);margin-bottom:5px}
+    .source-note{margin-top:18px;padding-top:15px;border-top:1px solid var(--v-line);color:var(--v-muted);font-size:.78rem;line-height:1.5}.source-note a{color:var(--v-green);font-weight:700}
+    @media(max-width:850px){.video-layout{grid-template-columns:1fr}.scene{min-height:280px}}
+    @media(max-width:520px){.video-hero{padding:42px 0}.scene{min-height:235px}.signal{right:12%}.player-top,.player-controls{padding-left:16px;padding-right:16px}.control-row .play{min-width:auto}.step-count{width:100%;margin:2px 0 0}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="logo">
-                <i class="fas fa-check-circle"></i>
-                <h1>Aprobado<span>Ya</span></h1>
-            </div>
-            <div class="nav-container">
-                <div class="nav-wrapper">
-                    <nav id="navMenu">
-                        <ul>
-                            <li><a href="../index.html">Inicio</a></li>
-                            <li><a href="../temas/index.html">Temas</a></li>
-                            <li><a href="../test/index.html">Test</a></li>
-                            <li><a href="../simulacro/index.html">Simulacro</a></li>
-                            <li><a href="index.html" class="active">Videos</a></li>
-                            <li><a href="../ranking/index.html">Ranking</a></li>
-                            <li><a href="../mini-retos/index.html">🏎️ Mini Retos</a></li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-            <div class="user-zone" id="userZone"></div>
-            <button class="menu-mobile" id="menuMobileBtn"><i class="fas fa-bars"></i></button>
-        </div>
-    </header>
-
-    <div class="page-header">
-        <div class="container">
-            <h1><i class="fas fa-video"></i> Videoteca Educativa</h1>
-            <p>Próximamente: Vídeos explicativos para preparar el examen de conducir</p>
-        </div>
+  <header>
+    <div class="container">
+      <div class="logo"><i class="fas fa-check-circle"></i><h1>Aprobado<span>Ya</span></h1></div>
+      <div class="nav-container"><div class="nav-wrapper"><nav id="navMenu"><ul>
+        <li><a href="../index.html">Inicio</a></li><li><a href="../temas/index.html">Temas</a></li><li><a href="../test/index.html">Test</a></li><li><a href="../simulacro/index.html">Simulacro</a></li><li><a href="index.html" class="active">Vídeos</a></li><li><a href="../ranking/index.html">Ranking</a></li><li><a href="../mini-retos/index.html">🏎️ Mini Retos</a></li>
+      </ul></nav></div></div>
+      <div class="user-zone" id="userZone"></div><button class="menu-mobile" id="menuMobileBtn" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
     </div>
-
-    <main>
-        <div class="container">
-            <div class="contenido-bloqueado">
-                <div class="candado-gigante">
-                    <i class="fas fa-lock"></i>
-                </div>
-                <h2>🔒 Sección en construcción</h2>
-                <p>Estamos preparando contenido educativo de alta calidad para ayudarte a aprobar el examen teórico.</p>
-                <button class="btn-volver" onclick="window.location.href='../index.html'">
-                    <i class="fas fa-arrow-left"></i> Volver al inicio
-                </button>
-            </div>
-
-            <div class="feature-coming">
-                <div class="feature-item">
-                    <i class="fas fa-play-circle"></i>
-                    <h4>Vídeos explicativos</h4>
-                    <p>Explicaciones detalladas de cada tema del examen</p>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-chalkboard-user"></i>
-                    <h4>Clases magistrales</h4>
-                    <p>Profesores expertos te guiarán paso a paso</p>
-                </div>
-                <div class="feature-item">
-                    <i class="fas fa-quiz"></i>
-                    <h4>Ejemplos prácticos</h4>
-                    <p>Casos reales y situaciones de conducción</p>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>AprobadoYa</h4>
-                    <p>Tu plataforma para aprobar el carnet de conducir al primer intento.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Enlaces rápidos</h4>
-                    <ul>
-                        <li><a href="../index.html">Inicio</a></li>
-                        <li><a href="../temas/index.html">Temas</a></li>
-                        <li><a href="../test/index.html">Tests</a></li>
-                        <li><a href="../simulacro/index.html">Simulacro</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Información</h4>
-                    <ul>
-                        <li><a href="../sobre-nosotros.html">Sobre nosotros</a></li>
-                        <li><a href="../contacto.html">Contacto</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2025 AprobadoYa | Todos los derechos reservados</p>
-            </div>
-        </div>
-    </footer>
-
-    <script type="module">
-        import { auth, onAuthStateChanged, signOut } from '../js/firebase-init.js';
-        import { renderUserZone } from '../js/global-auth.js';
-        
-        onAuthStateChanged(auth, (user) => {
-            renderUserZone();
-            if (!user) {
-                window.location.href = '../login.html';
-            }
-        });
-        
-        document.getElementById('menuMobileBtn')?.addEventListener('click', () => {
-            const wrapper = document.querySelector('.nav-wrapper');
-            if (wrapper) wrapper.classList.toggle('active');
-        });
-    </script>
-<script src="../js/extras.js" defer></script>
+  </header>
+  <section class="video-hero"><div class="container"><span class="eyebrow"><i class="fa-solid fa-circle-play"></i> Aprende mirando</span><h1>Lecciones visuales para entender la carretera</h1><p>Reproduce pequeñas escenas animadas, paso a paso. Aprende qué observar y cómo actuar en situaciones habituales del examen teórico.</p></div></section>
+  <main class="video-main"><div class="container"><div class="video-layout">
+    <section class="player-card" aria-label="Reproductor de lecciones">
+      <div class="player-top"><strong id="lessonTitle">Semáforos: cuándo detenerse y continuar</strong><span><i class="fa-regular fa-clock"></i> <span id="duration">1 min</span> · Lección animada</span></div>
+      <div class="scene" id="scene" data-kind="signal" data-step="0" role="img" aria-label="Escena animada de conducción ante un semáforo"><span class="scene-label" id="sceneLabel">1 · Observa la señal</span><span class="sun"></span><div class="crosswalk"><b></b><b></b><b></b><b></b></div><div class="lane-lines"></div><div class="roundabout"></div><div class="signal"><i class="red"></i><i class="amber"></i><i class="green"></i></div><div class="car"></div><div class="car alt"></div></div>
+      <div class="player-controls"><div class="caption" id="caption" aria-live="polite"></div><div class="progress" aria-hidden="true"><div id="progressFill"></div></div><div class="control-row"><button id="restartBtn" aria-label="Reiniciar lección"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button><button class="play" id="playBtn"><i class="fa-solid fa-play"></i> Reproducir</button><button id="nextBtn">Siguiente <i class="fa-solid fa-forward-step"></i></button><span class="step-count" id="stepCount">Escena 1 de 5</span></div></div>
+    </section>
+    <aside class="lesson-panel"><h2>Elige una lección</h2><div class="lesson-list" id="lessonList"></div><div class="key-card"><strong><i class="fa-solid fa-lightbulb"></i> Consejo para el examen</strong>Fíjate primero en las señales y marcas viales; después, comprueba quién tiene prioridad y decide la maniobra con tiempo.</div><div class="source-note">Contenido didáctico basado en recomendaciones de la <a href="https://www.dgt.es/comunicacion/noticias/glorietas-como-circular-de-forma-segura/" target="_blank" rel="noopener">DGT sobre glorietas</a>, <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/que-hacemos/educacion-vial/adultos/no-formal/conduccion_bicicletas.pdf" target="_blank" rel="noopener">semáforos</a> y <a href="https://revista.dgt.es/es/educacion-formacion/conducir-mejor/2018/0523Disciplina-de-carril.shtml" target="_blank" rel="noopener">disciplina de carril</a>.</div></aside>
+  </div></div></main>
+  <footer><div class="container"><div class="footer-grid"><div class="footer-col"><h4>AprobadoYa</h4><p>Tu plataforma para aprobar el carnet de conducir al primer intento.</p></div><div class="footer-col"><h4>Enlaces rápidos</h4><ul><li><a href="../index.html">Inicio</a></li><li><a href="../temas/index.html">Temas</a></li><li><a href="../test/index.html">Tests</a></li><li><a href="../simulacro/index.html">Simulacro</a></li></ul></div><div class="footer-col"><h4>Información</h4><ul><li><a href="../sobre-nosotros.html">Sobre nosotros</a></li><li><a href="../contacto.html">Contacto</a></li></ul></div></div><div class="footer-bottom"><p>© 2025 AprobadoYa | Todos los derechos reservados</p></div></div></footer>
+  <script>
+    const lessons=[
+      {id:'signal',icon:'fa-traffic-light',title:'Semáforos',subtitle:'Luces y decisiones seguras',duration:'1 min',scenes:[['Observa la señal','Al aproximarte, mira el semáforo y reduce la velocidad con antelación. Comprueba también el paso peatonal y el tráfico cercano.'],['Luz roja','La luz roja fija obliga a detenerse antes de la línea de detención. Si no existe, detente antes del cruce sin invadirlo.'],['Luz amarilla fija','Debes detenerte, salvo que estés tan cerca que frenar con seguridad ya no sea posible. No aceleres para intentar pasar.'],['Luz verde','Puedes continuar si la vía está libre y no obligas a otros usuarios a frenar o cambiar su trayectoria.'],['Antes de avanzar','Comprueba que peatones y vehículos han terminado de cruzar. La luz verde permite el paso, pero no elimina la obligación de hacerlo con precaución.']]},
+      {id:'roundabout',icon:'fa-rotate',title:'Glorietas',subtitle:'Entrada, circulación y salida',duration:'1 min',scenes:[['Acércate con calma','Reduce la velocidad y observa la señalización de acceso. Antes de entrar, identifica qué salida vas a tomar y el carril adecuado.'],['Cede al entrar','Como norma general, tiene prioridad quien ya circula dentro de la glorieta. Espera un hueco seguro sin forzar la entrada.'],['Mantén tu carril','Una vez dentro, conserva una trayectoria previsible. Para cambiar de carril, señaliza con tiempo y respeta a quien ya ocupa ese carril.'],['Prepara la salida','Busca el carril exterior progresivamente y señaliza la salida. No cruces desde un carril interior por delante de otro vehículo.'],['Si no puedes salir','Continúa la circulación y vuelve a intentarlo en la siguiente vuelta. Es más seguro que hacer un cruce brusco.']]},
+      {id:'lanes',icon:'fa-road',title:'Carriles y cambios',subtitle:'Señaliza y respeta prioridades',duration:'1 min',scenes:[['Elige tu carril','Observa las flechas, señales y destino. Mantén una posición estable dentro del carril y deja espacio de seguridad.'],['Comprueba el entorno','Antes de cambiar, mira los espejos y el ángulo muerto. Valora la velocidad y distancia de quienes circulan por el carril al que quieres incorporarte.'],['Señaliza con tiempo','Indica tu intención con el intermitente. La señalización avisa, pero no concede prioridad ni obliga a los demás a dejarte pasar.'],['Cambia solo si es seguro','Respeta la prioridad de los vehículos que ya circulan por ese carril. Si no hay espacio suficiente, espera y mantén tu trayectoria.'],['Termina la maniobra','Incorpórate suavemente, apaga el intermitente y adapta la velocidad al tráfico. Evita cambios repetidos o bruscos.']]}
+    ];
+    let active=0,step=0,timer=null;
+    const scene=document.getElementById('scene'),caption=document.getElementById('caption'),playBtn=document.getElementById('playBtn');
+    function renderList(){document.getElementById('lessonList').innerHTML=lessons.map((l,i)=>`<button class="lesson-choice ${i===active?'active':''}" data-index="${i}" aria-pressed="${i===active}"><span class="lesson-icon"><i class="fa-solid ${l.icon}"></i></span><span><strong>${l.title}</strong><small>${l.subtitle}</small></span></button>`).join('');document.querySelectorAll('.lesson-choice').forEach(b=>b.addEventListener('click',()=>selectLesson(Number(b.dataset.index))))}
+    function paint(){const l=lessons[active],s=l.scenes[step];document.getElementById('lessonTitle').textContent=l.title+': '+s[0];document.getElementById('duration').textContent=l.duration;document.getElementById('sceneLabel').textContent=`${step+1} · ${s[0]}`;scene.dataset.kind=l.id;scene.dataset.step=step;scene.setAttribute('aria-label',`${l.title}. ${s[0]}`);caption.innerHTML=`<strong>${s[0]}.</strong> ${s[1]}`;document.getElementById('stepCount').textContent=`Escena ${step+1} de ${l.scenes.length}`;document.getElementById('progressFill').style.width=`${((step+1)/l.scenes.length)*100}%`;document.getElementById('nextBtn').innerHTML=step===l.scenes.length-1?'Volver al inicio <i class="fa-solid fa-rotate-left"></i>':'Siguiente <i class="fa-solid fa-forward-step"></i>'}
+    function stop(){if(timer){clearInterval(timer);timer=null}playBtn.innerHTML='<i class="fa-solid fa-play"></i> Reproducir'}
+    function selectLesson(i){stop();active=i;step=0;renderList();paint()}
+    function advance(){if(step<lessons[active].scenes.length-1){step++;paint()}else stop()}
+    document.getElementById('nextBtn').addEventListener('click',()=>{if(step===lessons[active].scenes.length-1){step=0;paint();stop()}else advance()});
+    document.getElementById('restartBtn').addEventListener('click',()=>{stop();step=0;paint()});
+    playBtn.addEventListener('click',()=>{if(timer){stop();return}if(step===lessons[active].scenes.length-1){step=0;paint()}playBtn.innerHTML='<i class="fa-solid fa-pause"></i> Pausar';timer=setInterval(()=>{if(step>=lessons[active].scenes.length-1){stop();return}advance()},4600)});
+    document.getElementById('menuMobileBtn')?.addEventListener('click',()=>document.querySelector('.nav-wrapper')?.classList.toggle('active'));
+    renderList();paint();
+  </script>
+  <script type="module">
+    import { auth, onAuthStateChanged } from '../js/firebase-init.js';
+    import { renderUserZone } from '../js/global-auth.js';
+    onAuthStateChanged(auth,()=>renderUserZone());
+  </script>
+  <script src="../js/extras.js" defer></script>
 </body>
 </html>
+
