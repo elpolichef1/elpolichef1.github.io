@@ -24,6 +24,12 @@
         .btn-test:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(251,191,36,0.3); }
         .navegacion-temas { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 30px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 15px; }
         .btn-volver, .btn-siguiente { background: #f1f5f9; padding: 12px 25px; border-radius: 50px; text-decoration: none; color: #1e293b; font-weight: 500; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+        .guia-via-promo { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 26px; margin:0 0 34px; border:1px solid #dce8df; border-radius:20px; background:linear-gradient(115deg,#f3f8f4,#e8f2ea); }
+        .guia-via-promo h2 { margin:0 0 7px; padding:0; border:0; font-size:1.3rem; color:#173b2b; }
+        .guia-via-promo p { margin:0; color:#5f7066; max-width:650px; line-height:1.6; }
+        .btn-guia-via { flex:none; display:inline-flex; align-items:center; gap:9px; border-radius:12px; padding:13px 17px; color:white; background:#17633f; text-decoration:none; font-weight:700; transition:background .2s,transform .2s; }
+        .btn-guia-via:hover { background:#104c30; transform:translateY(-2px); }
+        @media (max-width:680px) { .guia-via-promo { align-items:flex-start; flex-direction:column; padding:20px; } }
         @media (max-width: 768px) { .tema-header h1 { font-size: 1.8rem; } .tema-contenido { padding: 25px; } .tabla-velocidades { font-size: 0.8rem; } }
     </style>
 <link rel="stylesheet" href="../css/mejoras.css">
@@ -49,6 +55,10 @@
     <main>
         <div class="container">
             <div class="tema-contenido">
+                <section class="guia-via-promo" aria-labelledby="guia-via-titulo">
+                    <div><h2 id="guia-via-titulo"><i class="fas fa-road"></i> Explora una vía por dentro</h2><p>Abre la guía visual interactiva para identificar calzada, carriles, arcén, mediana, líneas de borde y señalización.</p></div>
+                    <a class="btn-guia-via" href="via-interactiva.html"><i class="fas fa-arrow-up-right-from-square"></i> Abrir guía visual</a>
+                </section>
                 <h2>🚗 3.1 Límites de velocidad genéricos (turismos)</h2>
                 <table class="tabla-velocidades">
                     <thead><tr><th>Tipo de vía</th><th>Velocidad máxima</th><th>Velocidad mínima</th></tr></thead>
@@ -129,3 +139,4 @@
 <script src="../js/extras.js" defer></script>
 </body>
 </html>
+
